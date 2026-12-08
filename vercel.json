@@ -1,0 +1,12 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/portfolio-2", "destination": "/portfolio/", "permanent": true },
+    { "source": "/about-me", "destination": "/", "permanent": true },
+    { "source": "/get-in-touch", "destination": "/contact-me/", "permanent": true }
+  ],
+  "headers": [
+    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] }
+  ]
+}

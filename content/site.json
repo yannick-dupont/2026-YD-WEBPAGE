@@ -1,0 +1,486 @@
+{
+ "grid": [
+  {
+   "slug": "maple-card-game",
+   "title": "Maple Card Game",
+   "categories": [
+    "Design Products"
+   ],
+   "thumb": "/assets/img/2021-05-maple-2-1300x1300.webp"
+  },
+  {
+   "slug": "hmh-classcraft",
+   "title": "HMH Classcraft",
+   "categories": [
+    "Software Development"
+   ],
+   "thumb": "/assets/img/2024-05-HMH-Classcraft.webp"
+  },
+  {
+   "slug": "skulking-around",
+   "title": "Strategic Planning",
+   "categories": [
+    "Publishing"
+   ],
+   "thumb": "/assets/img/2021-05-st-ane-1.webp"
+  },
+  {
+   "slug": "two-ways-about-it",
+   "title": "Octopus Orange",
+   "categories": [
+    "Design Products"
+   ],
+   "thumb": "/assets/img/2023-05-0ctopus.webp"
+  },
+  {
+   "slug": "lego-education-spike-prime",
+   "title": "LEGO Education Spike Prime",
+   "categories": [
+    "Physical / Digital Interactions"
+   ],
+   "thumb": "/assets/img/2021-06-spike-1300x1300.webp"
+  },
+  {
+   "slug": "lego-education-wedo-2-0",
+   "title": "LEGO Education Wedo 2.0",
+   "categories": [
+    "Physical / Digital Interactions"
+   ],
+   "thumb": "/assets/img/2021-06-wedo-1300x1300.webp"
+  },
+  {
+   "slug": "lego-education-ev3",
+   "title": "LEGO Education EV3",
+   "categories": [
+    "Physical / Digital Interactions"
+   ],
+   "thumb": "/assets/img/2021-06-turtle-1300x1300.webp"
+  },
+  {
+   "slug": "robotique-zone01",
+   "title": "Robotique Zone01",
+   "categories": [
+    "Physical / Digital Interactions"
+   ],
+   "thumb": "/assets/img/2021-06-zone01-1300x1300.webp"
+  },
+  {
+   "slug": "circle-of-clowns",
+   "title": "Learning Through Play Card Deck",
+   "categories": [
+    "Publishing"
+   ],
+   "thumb": "/assets/img/2021-06-Training-card-1300x1300.webp"
+  },
+  {
+   "slug": "ryker",
+   "title": "Robotics Magazines",
+   "categories": [
+    "Publishing"
+   ],
+   "thumb": "/assets/img/2021-06-magaz-1300x1300.webp"
+  },
+  {
+   "slug": "didac-tic-publishing",
+   "title": "Didac-tic Publishing",
+   "categories": [
+    "Character Design",
+    "Publishing"
+   ],
+   "thumb": "/assets/img/2021-05-2010-entete_didac-tic-870x870-1.webp"
+  },
+  {
+   "slug": "aquilegia",
+   "title": "Les Oui-Doux",
+   "categories": [
+    "Publishing"
+   ],
+   "thumb": "/assets/img/2021-06-oui-doux-1.webp"
+  }
+ ],
+ "items": {
+  "maple-card-game": {
+   "slug": "maple-card-game",
+   "title": "Maple Card Game",
+   "categories": [
+    "Design Products"
+   ],
+   "thumb": "/assets/img/2021-05-maple-2-1300x1300.webp",
+   "pdf": null,
+   "gallery": [
+    "/assets/img/2024-05-header.webp",
+    "/assets/img/2024-05-setup.webp"
+   ],
+   "inline_images": [],
+   "body_html": "<p>The Maple Card Game helps students grasp core business processes through tactile gameplay and direct engagement. It shows the impact of enterprise systems on integrated business activities and introduces basic decision-making and accounting involved in buying and selling products.</p>\n<p>&nbsp;</p>\n<p><strong>Problem</strong></p>\n<ul><li>Business students typically learn procurement, finance, sales, and production as separate subjects, so they never experience how a decision in one area ripples through the rest of the company.</li>\n<li>A lecture or a spreadsheet can explain the concept, but they can&#8217;t replicate the moment you realize a bad buying decision just killed your cash flow three weeks later.</li>\n</ul>\n<p><strong>Solution</strong></p>\n<ul><li>The game puts four players in four roles — Procurement, Production, Sales, and Accounting — so everyone owns a real piece of the business and the team succeeds or fails together.</li>\n<li>Every round, real constraints hit the table: supplier capacity changes, market prices shift, and cash runs thin, all with just 3 minutes to align and decide as a team.</li>\n<li>With no screens or complex setup, it runs in any classroom with nothing more than a deck of cards and a mat.</li>\n</ul>\n<p><strong>Impact</strong></p>\n<ul><li>Students complete a full business cycle in under an hour and walk away with a visceral understanding of why integrated systems matter.</li>\n<li>Faculty get a plug-and-play teaching tool they can introduce into any curriculum without needing technical infrastructure.</li>\n<li>The game is now used across institutions worldwide, distributed through HEC Montréal&#8217;s ERPsim Lab.</li>\n</ul>\n<p>&nbsp;</p>\n<p><a href=\"https://erpsim.hec.ca/en/learning/games/card-game/instructions\" target=\"_blank\" rel=\"noopener\">Link to Product website</a></p>\n<p><a href=\"https://www.linkedin.com/posts/pmleger_erpsim-lego-activity-7265378879018516482-uk6E?utm_source=social_share_send&amp;utm_medium=member_desktop_web&amp;rcm=ACoAAAMi5t0B2m6VvXByFxr6D2ERNOmQKM00DNg\" target=\"_blank\" rel=\"noopener\">Link to testemonial</a></p>",
+   "info": [
+    {
+     "label": "Client",
+     "value": "ERPSim HEC Montréal",
+     "href": "https://erpsim.hec.ca/en/learning/games/card-game/instructions"
+    },
+    {
+     "label": "Date",
+     "value": "25/05/2024",
+     "href": null
+    }
+   ]
+  },
+  "hmh-classcraft": {
+   "slug": "hmh-classcraft",
+   "title": "HMH Classcraft",
+   "categories": [
+    "Software Development"
+   ],
+   "thumb": "/assets/img/2024-05-HMH-Classcraft.webp",
+   "pdf": null,
+   "gallery": [
+    "/assets/img/2024-05-Screenshot-2026-04-15-at-08.54.50.webp",
+    "/assets/img/2024-05-Screenshot-2026-04-15-at-08.54.53.webp",
+    "/assets/img/2024-05-Screenshot-2026-04-15-at-08.54.58.webp",
+    "/assets/img/2024-05-Screenshot-2026-04-15-at-08.55.10.webp",
+    "/assets/img/2024-05-Screenshot-2026-04-15-at-08.55.13.webp",
+    "/assets/img/2024-05-Screenshot-2026-04-15-at-08.55.21.webp",
+    "/assets/img/2024-05-Screenshot-2026-04-15-at-08.55.25.webp",
+    "/assets/img/2024-05-Screenshot-2026-04-15-at-08.55.41.webp",
+    "/assets/img/2024-05-Screenshot-2026-04-15-at-08.55.50-2048x1425.webp",
+    "/assets/img/2024-05-Screenshot-2026-04-15-at-08.56.12.webp",
+    "/assets/img/2024-05-Screenshot-2026-04-15-at-08.56.33.webp",
+    "/assets/img/2024-05-Screenshot-2026-04-15-at-08.56.43-2048x1425.webp",
+    "/assets/img/2024-05-Screenshot-2026-04-15-at-08.56.48.webp",
+    "/assets/img/2024-05-Screenshot-2026-04-15-at-08.57.00-2048x1425.webp",
+    "/assets/img/2024-05-Screenshot-2026-04-15-at-08.57.02.webp",
+    "/assets/img/2024-05-Screenshot-2026-04-15-at-09.09.50.webp",
+    "/assets/img/2024-05-Screenshot-2026-04-15-at-09.10.21.webp",
+    "/assets/img/2024-05-Screenshot-2026-04-15-at-09.12.20-scaled.webp",
+    "/assets/img/2024-05-Screenshot-2026-04-15-at-09.13.00-scaled.webp",
+    "/assets/img/2024-05-Screenshot-2026-04-15-at-09.13.06-scaled.webp",
+    "/assets/img/2024-05-Screenshot-2026-04-15-at-09.13.14-scaled.webp",
+    "/assets/img/2024-05-Screenshot-2026-04-15-at-09.13.22-scaled.webp"
+   ],
+   "inline_images": [],
+   "body_html": "<h3>Whole-Classroom Instruction platform</h3>\n<p><strong>Overview</strong></p>\n<p>HMH Classcraft is an interactive teaching and learning experience embedded in HMH Ed that helps teachers plan and run live, whole-class lessons while students participate on their own devices.</p>\n<p><strong>Problem</strong></p>\n<ul><li>Teachers are handed static lesson resources and expected to make daily instruction feel dynamic and engaging — without much support for how to actually run the room.</li>\n<li>Students sit passively through lessons that weren&#8217;t designed for participation, making it hard for teachers to gauge understanding in real time.</li>\n</ul>\n<p><strong>Solution</strong></p>\n<ul><li>Classcraft gives teachers a full session organizer — ready-made 45-minute lessons they can launch, step through, and adapt without building everything from scratch.</li>\n<li>Live sessions sync between the teacher&#8217;s screen and every student&#8217;s device, turning instruction into a shared, structured experience with activities like polls, quick checks, and turn-and-talk prompts.</li>\n<li>Built-in tools like a countdown timer, a random student picker, and dynamic grouping help teachers manage the room without losing momentum.</li>\n<li>All content is authored through a dedicated pipeline (Plankton Studio) so lessons are always standards-aligned and ready to use out of the box.</li>\n</ul>\n<p><strong>Impact</strong></p>\n<ul><li>Teachers spend less time planning and more time actually teaching, with guided sessions that reduce the cognitive load of running a live classroom.</li>\n<li>Students go from passive observers to active participants, with structured touchpoints that make their thinking visible throughout the lesson.</li>\n<li>Classcraft brings meaningful, real-time interactivity into daily instruction at scale, embedded directly inside the platform teachers already use.</li>\n</ul>",
+   "info": [
+    {
+     "label": "Compagny",
+     "value": "HMH",
+     "href": "https://www.hmhco.com/programs/classcraft"
+    },
+    {
+     "label": "Date",
+     "value": "20/05/2024",
+     "href": null
+    }
+   ]
+  },
+  "skulking-around": {
+   "slug": "skulking-around",
+   "title": "Strategic Planning",
+   "categories": [
+    "Publishing"
+   ],
+   "thumb": "/assets/img/2021-05-st-ane-1.webp",
+   "pdf": "/assets/pdf/vision_pedago_V9_web_22AOUT2023.pdf",
+   "gallery": [
+    "/assets/img/2021-05-st-ane-1.webp",
+    "/assets/img/2021-05-Capture-decran-le-2022-12-14-a-10.36.29.webp",
+    "/assets/img/2021-05-Screenshot-2025-05-16-at-21.46.13.webp"
+   ],
+   "inline_images": [],
+   "body_html": "<h3>Vision pédagogique</h3>\n<h3>Faire vivre et faire résonner notre vision pédagogique</h3>\n<p>&nbsp;</p>\n<p>Présentée en septembre 2022 lors de l’assemblée générale aux membres du personnel de nos cinq écoles, la vision pédagogique Sainte-Anne est la pierre angulaire autour de laquelle s’articuleront les différentes stratégies d’enseignement. Au cours des prochaines années, nous voulons entre autres développer chez nos élèves, les compétences globales (6C). Ces compétences sont la créativité, la communication, la collaboration, la pensée critique, la citoyenneté et la connaissance de soi.</p>\n<p>Ce document est le fruit du travail colossal réalisé en deux phases: de 2011 à 2017 par Isabelle Senécal (directrice de l’innovation pédagogique de 2016-2021 et maintenant directrice de la nouvelle école secondaire Dorval et du préscolaire-primaire Dorval) à l’aide d’un comité qui a publié la première mouture de cette vision intitulée Le cours de demain, un modèle qui explique comment utiliser la pédagogie active et l’évaluation intégrée pour mettre en place des classes innovantes.</p>\n<p>Depuis, le monde a grandement changé avec la pandémie, la pénurie de main-d’oeuvre et l’importance grandissante de prioriser le bien-être chez nos élèves tout comme chez notre personnel. Au cours des derniers mois, Le cours de demain a donc évolué. Dans cette deuxième itération, M. Yannick Dupont, directeur du Laboratoire de 2021 à juin 2023, et un comité dynamique a produit une version simplifiée et adaptée à notre nouvelle réalité. Pour la consulter, c’est par ici.</p>\n<p>À Sainte-Anne, notre vision pédagogique s’explique maintenant en une <a href=\"https://sainteanne.ca/sainte-anne/#vision-pedagogique-fleur\" target=\"_blank\" rel=\"noopener\">image</a>.</p>",
+   "info": [
+    {
+     "label": "Client",
+     "value": "Collège Saint-Anne",
+     "href": "https://sainteanne.ca/sainte-anne/#vision-pedagogique-fleur"
+    },
+    {
+     "label": "Date",
+     "value": "20/05/2023",
+     "href": null
+    }
+   ]
+  },
+  "two-ways-about-it": {
+   "slug": "two-ways-about-it",
+   "title": "Octopus Orange",
+   "categories": [
+    "Design Products"
+   ],
+   "thumb": "/assets/img/2023-05-0ctopus.webp",
+   "pdf": null,
+   "gallery": [
+    "/assets/img/2023-05-0ctopus.webp"
+   ],
+   "inline_images": [],
+   "body_html": "<h3>Design</h3>\n<p>Design games, learning experiences, conferences or any training required for your needs.</p>\n<h3>PLay</h3>\n<p>Engage people in their transformative journey through play.</p>\n<h3>Innovate</h3>\n<p>Create new stuff! What we create for you is something you have never seen before.</p>",
+   "info": [
+    {
+     "label": "Octopus Orange",
+     "value": "Octopus Orange",
+     "href": "https://www.octopusorange.com/"
+    },
+    {
+     "label": "Date",
+     "value": "20/05/2023",
+     "href": null
+    }
+   ]
+  },
+  "lego-education-spike-prime": {
+   "slug": "lego-education-spike-prime",
+   "title": "LEGO Education Spike Prime",
+   "categories": [
+    "Physical / Digital Interactions"
+   ],
+   "thumb": "/assets/img/2021-06-spike-1300x1300.webp",
+   "pdf": null,
+   "gallery": [
+    "/assets/img/2021-06-spike.webp",
+    "/assets/img/2021-06-lego_spike.webp",
+    "/assets/img/2021-06-gripper.webp",
+    "/assets/img/2021-06-45l4vk.aa8e16.xl_.webp"
+   ],
+   "inline_images": [],
+   "body_html": "<p>LEGO® Education SPIKE™ Prime STEAM product is designed to help students develop the abstract and critical thinking skills they need to solve complex problems. The standards-aligned STEAM lessons included in the product provide a variety of learning experiences that relate directly back to students’ real-life questions and observations, building their confidence and preparing them for life beyond school.</p>\n<p>LEGO® Education SPIKE™ Prime Lessons comes with 5 different unit plans, each with a unique learning promise, summarizing what your students will learn over the course of the unit.</p>\n<p>1. <strong>Training Trackers:</strong> Construct, analyze, and interpret graphical displays of data to describe the relationships between types of energy.<br> 2. <strong>Invention Squad:</strong> Apply engineering design skills to each step of the design process.<br> 3. <strong>Kickstart a Business:</strong> Develop effective problem-solving skills by decomposing problems into smaller parts.<br> 4. <strong>Life Hacks:</strong> Create clearly named variables and lists representing different data types and perform basic math operations on values.<br> 5. <strong>Competition Ready:</strong> Learn the basics of building and programming autonomous robots using sensors.<br> 6. <strong>Extra Resources:</strong> Develop a collection of key skills to use through your STEAM journey.</p>",
+   "info": [
+    {
+     "label": "Company",
+     "value": "LEGO Education",
+     "href": "https://education.lego.com/en-us/"
+    },
+    {
+     "label": "Date",
+     "value": "08/06/2021",
+     "href": null
+    }
+   ]
+  },
+  "lego-education-wedo-2-0": {
+   "slug": "lego-education-wedo-2-0",
+   "title": "LEGO Education Wedo 2.0",
+   "categories": [
+    "Physical / Digital Interactions"
+   ],
+   "thumb": "/assets/img/2021-06-wedo-1300x1300.webp",
+   "pdf": null,
+   "gallery": [
+    "/assets/img/2021-06-wedo.webp",
+    "/assets/img/2021-06-1000x800p.webp",
+    "/assets/img/2021-06-45300_Mod_Floodgate_Coding_01-600x600-1.webp",
+    "/assets/img/2021-06-lego-wedo-2-0-core-set-45300-15-3.webp"
+   ],
+   "inline_images": [],
+   "body_html": "<p>This award winning solution is based upon the latest science standards and was created to enhance students&#8217; curiosity and science skills. The set is delivered in a storage bin along with sorting trays, labels, a Smarthub, a Medium Motor, Motion Sensor, a Tilt Sensor, and enough building elements for two students.</p>\n<p>The accompanying desktop and tablet supported software provides an easy-to-use programming environment and includes the WeDo 2.0 Curriculum Pack, which covers life, physical, earth, and space sciences, as well as engineering. The accompanying eLearning program helps teachers to become confident users of the WeDo 2.0 Core Set.</p>",
+   "info": [
+    {
+     "label": "Company",
+     "value": "LEGO Education",
+     "href": "https://education.lego.com/en-us/products/lego-education-wedo-2-0-core-set/45300/"
+    },
+    {
+     "label": "Date",
+     "value": "08/06/2021",
+     "href": null
+    }
+   ]
+  },
+  "lego-education-ev3": {
+   "slug": "lego-education-ev3",
+   "title": "LEGO Education EV3",
+   "categories": [
+    "Physical / Digital Interactions"
+   ],
+   "thumb": "/assets/img/2021-06-turtle-1300x1300.webp",
+   "pdf": null,
+   "gallery": [
+    "/assets/img/2021-06-turtle.webp"
+   ],
+   "inline_images": [],
+   "body_html": "<p><strong>LEGO MINDSTORMS EV3</strong> is the third generation robotics kit in <a href=\"https://en.wikipedia.org/wiki/Lego\" target=\"_blank\" rel=\"noopener\">LEGO</a>&#8216;s <a href=\"https://en.wikipedia.org/wiki/Lego_Mindstorms\" target=\"_blank\" rel=\"noopener\">Mindstorms</a> line. It is the successor to the second generation <a href=\"https://en.wikipedia.org/wiki/Lego_Mindstorms_NXT\" target=\"_blank\" rel=\"noopener\">LEGO Mindstorms NXT</a> kit. The &#8220;EV&#8221; designation refers to the &#8220;evolution&#8221; of the Mindstorms product line. &#8220;3&#8221; refers to the fact that it is the third generation of computer modules &#8211; first was the RCX and the second is the NXT. It was officially announced on January 4, 2013, and was released in stores on September 1, 2013. The education edition was released on August 1, 2013.</p>",
+   "info": [
+    {
+     "label": "Company",
+     "value": "LEGO Education",
+     "href": "https://education.lego.com/"
+    },
+    {
+     "label": "Date",
+     "value": "08/06/2021",
+     "href": null
+    }
+   ]
+  },
+  "robotique-zone01": {
+   "slug": "robotique-zone01",
+   "title": "Robotique Zone01",
+   "categories": [
+    "Physical / Digital Interactions"
+   ],
+   "thumb": "/assets/img/2021-06-zone01-1300x1300.webp",
+   "pdf": null,
+   "gallery": [
+    "/assets/img/2021-06-zone01.webp",
+    "/assets/img/2021-06-corpo-zone-01-ottawa-5-avril-2019-382.webp",
+    "/assets/img/2021-06-corpo-zone-01-quebec-jour-1-primaire-2979_x_thumb.webp"
+   ],
+   "inline_images": [],
+   "body_html": "<p>Zone01 Robotics is a Not-for-Profit Organization with four mandates related to the advancement of educational robotics in Canada:</p>\n<ol><li>Promote technology in education to help retain students;</li>\n<li>Support teachers in the integration of robotics by tailoring programs throughout the educational years;</li>\n<li>Facilitate and encourage interaction between educational robotics enthusiasts;</li>\n<li>Develop and support robotics competitions in Canada.</li>\n</ol>\n<p>ZONE01 Robotics programs are offered in both French and English.</p>",
+   "info": [
+    {
+     "label": "Company",
+     "value": "Robotic Zone01",
+     "href": "https://www.zone01.ca"
+    },
+    {
+     "label": "Date",
+     "value": "08/06/2021",
+     "href": null
+    }
+   ]
+  },
+  "circle-of-clowns": {
+   "slug": "circle-of-clowns",
+   "title": "Learning Through Play Card Deck",
+   "categories": [
+    "Publishing"
+   ],
+   "thumb": "/assets/img/2021-06-Training-card-1300x1300.webp",
+   "pdf": null,
+   "gallery": [
+    "/assets/img/2021-06-Training-card.webp"
+   ],
+   "inline_images": [],
+   "body_html": "<p>This vibrant deck of cards is designed to foster learning through play in children aged 6 to 12. Each card presents a fun, open-ended activity that builds creativity, collaboration, problem-solving, and critical thinking. Divided into color-coded categories—<em>Invent</em>, <em>Move</em>, <em>Build</em>, <em>Tell</em>, and <em>Solve</em>—the cards encourage different modes of playful exploration. For example, a <em>Build</em> card might ask children to construct a bridge using only paper, while a <em>Tell</em> card invites them to create and act out a short story. Each card includes a title, playful illustration, short instructions, and icons indicating group size. The deck is durable, portable, and adaptable for home, school, or on-the-go use. A companion guide helps adults connect each activity to key learning skills like empathy, executive function, and spatial reasoning.</p>",
+   "info": [
+    {
+     "label": "Client",
+     "value": "Octopus Orange",
+     "href": "https://www.octopusorange.com/"
+    },
+    {
+     "label": "Date",
+     "value": "08/06/2021",
+     "href": null
+    }
+   ]
+  },
+  "ryker": {
+   "slug": "ryker",
+   "title": "Robotics Magazines",
+   "categories": [
+    "Publishing"
+   ],
+   "thumb": "/assets/img/2021-06-magaz-1300x1300.webp",
+   "pdf": "/assets/pdf/2015-ZONE01-MAGAZINE-1-2-FINAL.pdf",
+   "gallery": [
+    "/assets/img/2021-06-magaz.webp"
+   ],
+   "inline_images": [],
+   "body_html": "<p><em>Robotics Zone01</em> is an exciting, hands-on magazine designed to spark curiosity and creativity in young minds through the world of robotics. Each issue is packed with engaging content that blends storytelling, science, and step-by-step challenges. Readers explore robotics concepts like sensors, coding, and mechanical design through colorful illustrations, real-world examples, and age-appropriate language. The magazine features interviews with inspiring inventors, behind-the-scenes looks at innovative technologies, and fun DIY projects that can be built with common materials or classroom kits. Special sections introduce programming logic, teamwork tips for robotics competitions, and playful activities that encourage critical thinking and problem-solving. Whether readers are beginners or budding engineers, <em>Robotics Zone01</em> offers something for everyone, including puzzles, challenges, and team spotlights from the Zone01 League. With a mix of theory and practice, this magazine makes robotics accessible, fun, and empowering—nurturing the next generation of thinkers, makers, and leaders in STEM.</p>",
+   "info": [
+    {
+     "label": "Client",
+     "value": "Robotique Zone01",
+     "href": "https://www.zone01.ca/"
+    },
+    {
+     "label": "Date",
+     "value": "08/06/2021",
+     "href": null
+    }
+   ]
+  },
+  "didac-tic-publishing": {
+   "slug": "didac-tic-publishing",
+   "title": "Didac-tic Publishing",
+   "categories": [
+    "Character Design",
+    "Publishing"
+   ],
+   "thumb": "/assets/img/2021-05-2010-entete_didac-tic-870x870-1.webp",
+   "pdf": "/assets/pdf/Livrets-TD3-SUMO_0609-FINAL-1.pdf",
+   "gallery": [
+    "/assets/img/2021-05-Photorealistic-Magazine-MockUp-2-scaled.webp"
+   ],
+   "inline_images": [],
+   "body_html": "<p>Learning fundamentals of entrepreneurship, publishing more the 10 books under the banner and over 50 products.</p>",
+   "info": [
+    {
+     "label": "Client",
+     "value": "DIDAC-TIC.QC.CA",
+     "href": "https://www.octopusorange.com/"
+    },
+    {
+     "label": "Date",
+     "value": "25/05/2021",
+     "href": null
+    }
+   ]
+  },
+  "aquilegia": {
+   "slug": "aquilegia",
+   "title": "Les Oui-Doux",
+   "categories": [
+    "Publishing"
+   ],
+   "thumb": "/assets/img/2021-06-oui-doux-1.webp",
+   "pdf": "/assets/pdf/2012-Livrets-WEDO-CS4-FR-apres-revision.pdf",
+   "gallery": [
+    "/assets/img/2021-06-oui.webp",
+    "/assets/img/2011-06-2012-Oui-doux-couverture-scaled.webp"
+   ],
+   "inline_images": [],
+   "body_html": "<h3>Guide d’activités pour Lego Education WeDo<br> Légendes Amérindiennes au pays de Oui-doux</h3>\n<p>Entrez dans l’univers Oui-doux afin de permettre à vos élèves de compléter leurs légendes. En choisissant une mise en situation, des personnages, des objets traditionnels, des animaux du territoire québécois et un robot WeDOMC parmi notre sélection de 12 nouveaux modèles, vos élèves pourront vous raconter, voire vous écrire la fin d’histoires amérindiennes. Une excellente manière d’intégrer le langage, l’univers social et les technologies.</p>",
+   "info": [
+    {
+     "label": "Client",
+     "value": "DIDAC-TIC.QC.CA",
+     "href": "https://www.octopusorange.com/"
+    },
+    {
+     "label": "Date",
+     "value": "08/06/2011",
+     "href": null
+    }
+   ]
+  }
+ },
+ "post": {
+  "title": "Meet David Aguilar.",
+  "date": "2025-02-06",
+  "category": "Product Development",
+  "images": [
+   "/assets/img/2025-01-Screenshot-2025-01-07-at-09.21.27.webp"
+  ],
+  "body_html": "Meet David Aguilar.<p>During the development of LEGO Education SPIKE Prime, I invite David Aguilar (aka #HandSolo) to participate in an ideation session. His story (he has built a prosthetic arm out of LEGO, how cool is that!) has inspired me as it is a combination of hope, ingeniosity, and resilience. During that session, David has inspired the team to move the lesson toward designing for someone, as designing a prosthetic will always lead to unique criteria for each person.</p>\n<blockquote><p>David is just a force of nature, working with him was so inspiring for all the team.</p>\n</blockquote>"
+ },
+ "flipbooks": {
+  "la-robotique-pedagogique-en-classe": {
+   "title": "La Robotique pédagogique en classe",
+   "pdf": "/assets/pdf/2010-livre_robo-tic_chap1.pdf"
+  },
+  "vision-pedagogique": {
+   "title": "Vision Pédagogique",
+   "pdf": "/assets/pdf/vision_pedago_V9_web_22AOUT2023.pdf"
+  },
+  "les-legendes-amerindiennes-au-pays-des-oui-doux": {
+   "title": "Les Légendes Amérindiennes au pays des Oui-Doux",
+   "pdf": "/assets/pdf/2012-Livrets-WEDO-CS4-FR-apres-revision.pdf"
+  },
+  "zone01-magazine": {
+   "title": "Zone01 Magazine",
+   "pdf": "/assets/pdf/2015-ZONE01-MAGAZINE-1-2-FINAL.pdf"
+  },
+  "sumo": {
+   "title": "Sumo",
+   "pdf": "/assets/pdf/Livrets-TD3-SUMO_0609-FINAL-1.pdf"
+  }
+ },
+ "graphics": {
+  "logo": "/assets/img/logo.webp",
+  "portrait": "/assets/img/portrait.webp",
+  "doodles": "/assets/img/doodles.webp",
+  "explore": "/assets/img/explore.webp"
+ }
+}
