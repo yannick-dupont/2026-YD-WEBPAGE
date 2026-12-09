@@ -201,14 +201,16 @@ const STORE = 'roadmap-tool.v2';
 const DEPS = ['No Dependency','Design Dependency','Content Dependency','Print Dependency','Platform Dependency'];
 const TEAMS = ['Design','Web dev','Content','Print'];
 const SIZES = ['S','M','L','XL'];
-const STATUS = {'Not started':'#00bff0','Discovery':'#9b7bff','In progress':'#ffc400','Parking':'#a6a6a6','Done':'#2ec27e'};
-const UNGROUPED = {id:'', name:'Ungrouped', color:'#a6a6a6'};
-/* Website palette: orange #e84500 and the doodles' blue #00bff0, plus flat brights that all take black text. */
-const CAT_COLORS = ['#e84500','#2ec27e','#ff6fa5','#ffc400','#9b7bff','#2f6bff','#00bff0','#ffa36b','#a6a6a6'];
-const Q_COLORS = ['#00bff0','#e84500','#ffc400','#9b7bff','#2ec27e','#ff6fa5'];
-/* Boards saved with the first, neon palette are moved onto the new one (only untouched default colours). */
-const OLD_CAT = Object.fromEntries(['#7cc4ff','#3ee07a','#ff4fa3','#ffe14d','#d65cff','#ff9f43','#2de2e6','#a3ff4f','#ff5d6c'].map((c, i) => [c, CAT_COLORS[i]]).concat([['#4da3ff','#00bff0']]));
-const OLD_Q = Object.fromEntries(['#4da3ff','#b45cff','#3ee07a','#ffb020','#ff4fa3','#2de2e6'].map((c, i) => [c, Q_COLORS[i]]));
+const STATUS = {'Not started':'#00bff9','Discovery':'#f45dce','In progress':'#f7ca00','Parking':'#89bcb2','Done':'#0aa4b5'};
+const UNGROUPED = {id:'', name:'Ungrouped', color:'#cbe0d0'};
+/* Palette: E84500 orange, 00BFF9 sky, 0AA4B5 teal, 89BCB2 sage, CBE0D0 mint, F7CA00 yellow, FBB7D6 pink, F45DCE magenta. */
+const CAT_COLORS = ['#e84500','#0aa4b5','#f45dce','#00bff9','#f7ca00','#fbb7d6','#89bcb2','#cbe0d0'];
+const Q_COLORS = ['#00bff9','#e84500','#f7ca00','#f45dce','#0aa4b5','#fbb7d6'];
+/* Boards saved with earlier default colours are moved onto this palette (colours the user picked stay). */
+const OLD_CAT = {'#7cc4ff':'#e84500','#3ee07a':'#0aa4b5','#ff4fa3':'#f45dce','#4da3ff':'#00bff9','#ffe14d':'#f7ca00','#d65cff':'#fbb7d6','#ff9f43':'#89bcb2','#2de2e6':'#00bff9','#a3ff4f':'#cbe0d0','#ff5d6c':'#f45dce',
+  '#2ec27e':'#0aa4b5','#ff6fa5':'#f45dce','#00bff0':'#00bff9','#ffc400':'#f7ca00','#9b7bff':'#fbb7d6','#2f6bff':'#89bcb2','#ffa36b':'#cbe0d0','#a6a6a6':'#cbe0d0'};
+const OLD_Q = {'#4da3ff':'#00bff9','#b45cff':'#e84500','#3ee07a':'#f7ca00','#ffb020':'#f45dce','#ff4fa3':'#0aa4b5','#2de2e6':'#fbb7d6',
+  '#00bff0':'#00bff9','#ffc400':'#f7ca00','#9b7bff':'#f45dce','#2ec27e':'#0aa4b5','#ff6fa5':'#fbb7d6'};
 const uid = p => p + Math.random().toString(36).slice(2, 9);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $ = s => document.querySelector(s);
@@ -217,12 +219,12 @@ const $ = s => document.querySelector(s);
 function sample() {
   const cats = [
     {id:'c1', name:'Shop & Checkout', color:'#e84500'},
-    {id:'c2', name:'Deck Pages', color:'#2ec27e'},
-    {id:'c3', name:'Card Gallery', color:'#ff6fa5'},
-    {id:'c4', name:'Design System', color:'#00bff0'},
-    {id:'c5', name:'Content', color:'#ffc400'},
-    {id:'c6', name:'Community', color:'#9b7bff'},
-    {id:'c7', name:'Analytics', color:'#2f6bff'},
+    {id:'c2', name:'Deck Pages', color:'#0aa4b5'},
+    {id:'c3', name:'Card Gallery', color:'#f45dce'},
+    {id:'c4', name:'Design System', color:'#00bff9'},
+    {id:'c5', name:'Content', color:'#f7ca00'},
+    {id:'c6', name:'Community', color:'#fbb7d6'},
+    {id:'c7', name:'Analytics', color:'#89bcb2'},
   ];
   const cards = {};
   const mk = (cat, title, note, extra = {}) => {
@@ -263,10 +265,10 @@ function sample() {
   return {
     version:1, categories:cats, cards, parking,
     quarters:[
-      {id:'q1', name:'Q2', range:'Jul–Sep 26', color:'#00bff0', cards:q2},
+      {id:'q1', name:'Q2', range:'Jul–Sep 26', color:'#00bff9', cards:q2},
       {id:'q2', name:'Q3', range:'Oct–Dec 26', color:'#e84500', cards:q3},
-      {id:'q3', name:'Q4', range:'Jan–Mar 27', color:'#ffc400', cards:q4},
-      {id:'q4', name:'Q1', range:'Apr–Jun 27', color:'#9b7bff', cards:q1},
+      {id:'q3', name:'Q4', range:'Jan–Mar 27', color:'#f7ca00', cards:q4},
+      {id:'q4', name:'Q1', range:'Apr–Jun 27', color:'#f45dce', cards:q1},
     ],
   };
 }
