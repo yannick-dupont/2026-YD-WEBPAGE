@@ -14,7 +14,7 @@
 :root{
   --orange:#e84500; --on-orange:#000;
   --ink:#000; --paper:#fff; --muted:#6b6b6b; --line:#000; --card-bg:#fff;
-  --soft:#d6d6d6; --wash:#f4f4f4; --faint:#8a8a8a;
+  --soft:#d6d6d6; --wash:#f4f4f4; --faint:#8a8a8a; --now-bg:#ebebeb; --now-mark:#9a9a9a;
   --button-bg:#fff; --button-ink:#000;
   --danger:#c4001a;
   --display:"Kanit",system-ui,sans-serif; --body:"Roboto",system-ui,sans-serif; --mono:"Roboto Mono",ui-monospace,monospace;
@@ -23,7 +23,7 @@
 }
 :root[data-theme="dark"]{
   --ink:#fff; --paper:#111; --muted:#b5b5b5; --line:#fff; --card-bg:#1b1b1b;
-  --soft:#3a3a3a; --wash:#181818; --faint:#8d8d8d; --danger:#ff6b7a;
+  --soft:#3a3a3a; --wash:#181818; --faint:#8d8d8d; --now-bg:#2a2a2a; --now-mark:#7a7a7a; --danger:#ff6b7a;
   --tint:14%;
   color-scheme:dark;
 }
@@ -115,9 +115,9 @@ main{padding:10px 0 56px}
   border-left:1px solid var(--soft);font:400 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .month:first-child{border-left:2px solid var(--q)}
 .month:last-child{border-right:2px solid var(--q)}
-.month.now{color:var(--on-orange);background:var(--orange);font-weight:500}
+.month.now{color:var(--ink);background:var(--now-bg);font-weight:500}
 .month.now::after{content:"";position:absolute;bottom:-6px;left:50%;width:10px;height:10px;margin-left:-5px;
-  background:var(--orange);border:2px solid var(--paper)}
+  background:var(--now-mark);border:2px solid var(--paper)}
 .empty-hint{align-self:center;font:300 12px var(--mono);color:var(--faint);padding:0 12px;pointer-events:none}
 
 /* cards */
