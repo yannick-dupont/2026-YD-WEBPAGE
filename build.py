@@ -58,7 +58,7 @@ def page(path, title, body, *, desc=DEFAULT_DESC, active="", image=None):
     og = URL + (image or "/assets/img/og.jpg")
     nav = "".join(
         f'<a href="{href}"{" aria-current=page" if key == active else ""}>{label}</a>'
-        for key, href, label in [("home", "/", "Home"), ("portfolio", "/portfolio/", "Portfolio"), ("contact", "/contact-me/", "Contact me")]
+        for key, href, label in [("home", "/", "Home"), ("portfolio", "/portfolio/", "Portfolio"), ("blog", "/blog/", "Blog"), ("contact", "/contact-me/", "Contact me")]
     )
     doc = f"""<!doctype html>
 <html lang="en">
@@ -74,6 +74,7 @@ def page(path, title, body, *, desc=DEFAULT_DESC, active="", image=None):
 <meta property="og:image" content="{og}">
 <meta property="og:url" content="{URL}{path}">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Yannick Dupont — Blog" href="/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -134,12 +135,94 @@ def card(g, lazy=True):
 </article>"""
 
 
-def post_teaser():
-    p = SITE["post"]
-    return f"""<a class="post-teaser" href="/2025/02/06/the-lense-behind-all-of-our-little-lives/">
-  <img src="{p['images'][0]}" alt="" loading="lazy">
-  <span><span class="mono small">February 6, 2025 · {e(p['category'])}</span><span class="post-teaser-title">{e(p['title'])}</span></span>
+# ---------------- blog: Markdown posts in content/posts/ ----------------
+MONTHS = "January February March April May June July August September October November December".split()
+
+
+def nice_date(iso):
+    y, m, d = (int(x) for x in iso.split("-"))
+    return f"{MONTHS[m - 1]} {d}, {y}"
+
+
+def inline_md(s):
+    """Inline Markdown: images, links, bold, italic, code. Input is escaped first."""
+    s = e(s, quote=False)
+    s = re.sub(r"!\[([^\]]*)\]\(([^)\s]+)\)", r'<img src="\2" alt="\1" loading="lazy">', s)
+    s = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", lambda m: f'<a href="{m.group(2)}"' + ("" if m.group(2).startswith("/") else ' target="_blank" rel="noopener"') + f">{m.group(1)}</a>", s)
+    s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+    s = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", s)
+    s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
+    return s
+
+
+def markdown(text):
+    """Small Markdown subset: headings, paragraphs, lists, quotes, images, links, bold/italic."""
+    out, para, items, kind, quote = [], [], [], None, []
+
+    def flush():
+        nonlocal para, items, kind, quote
+        if para: out.append(f"<p>{inline_md(' '.join(para))}</p>"); para = []
+        if items: out.append(f"<{kind}>" + "".join(f"<li>{inline_md(i)}</li>" for i in items) + f"</{kind}>"); items = []; kind = None
+        if quote: out.append(f"<blockquote><p>{inline_md(' '.join(quote))}</p></blockquote>"); quote = []
+
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line: flush(); continue
+        if m := re.match(r"^(#{2,4})\s+(.*)", line):
+            flush(); n = len(m.group(1)); out.append(f"<h{n}>{inline_md(m.group(2))}</h{n}>"); continue
+        if m := re.match(r"^!\[([^\]]*)\]\(([^)\s]+)\)$", line):
+            flush(); out.append(f'<figure><img src="{m.group(2)}" alt="{e(m.group(1))}" loading="lazy">' + (f"<figcaption>{e(m.group(1))}</figcaption>" if m.group(1) else "") + "</figure>"); continue
+        if line.startswith(">"):
+            if para or items: flush()
+            quote.append(line.lstrip("> ")); continue
+        if m := re.match(r"^([-*]|\d+\.)\s+(.*)", line):
+            k = "ol" if m.group(1)[0].isdigit() else "ul"
+            if para or quote or (kind and kind != k): flush()
+            kind = k; items.append(m.group(2)); continue
+        if items or quote: flush()
+        para.append(line)
+    flush()
+    return "\n".join(out)
+
+
+def load_posts():
+    posts = []
+    folder = os.path.join(ROOT, "content", "posts")
+    for name in sorted(os.listdir(folder)):
+        if not name.endswith(".md") or name.startswith("_"): continue
+        raw = open(os.path.join(folder, name), encoding="utf-8").read()
+        m = re.match(r"^---\s*\n(.*?)\n---\s*\n(.*)$", raw, re.S)
+        if not m: raise SystemExit(f"{name}: missing --- front matter ---")
+        meta = {}
+        for line in m.group(1).splitlines():
+            if ":" in line:
+                k, v = line.split(":", 1); meta[k.strip()] = v.strip()
+        if meta.get("draft", "").lower() == "true": continue
+        slug = re.sub(r"^\d{4}-\d{2}-\d{2}-", "", name[:-3])
+        body = markdown(m.group(2))
+        plain = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", body)).split())
+        posts.append({
+            "title": meta["title"], "date": meta["date"], "category": meta.get("category", ""),
+            "tags": meta.get("tags", ""), "image": meta.get("image"), "image_alt": meta.get("image_alt", ""),
+            "url": meta.get("url") or f"/blog/{slug}/", "excerpt": meta.get("excerpt") or plain[:180],
+            "body": body,
+        })
+    return sorted(posts, key=lambda p: p["date"], reverse=True)
+
+
+POSTS = load_posts()
+
+
+def post_card(p, lazy=True):
+    img = f'<img src="{p["image"]}" alt="" loading="{"lazy" if lazy else "eager"}">' if p["image"] else '<span class="post-noimg"></span>'
+    return f"""<a class="post-teaser" href="{p['url']}">
+  {img}
+  <span><span class="mono small">{nice_date(p['date'])}{' · ' + e(p['category']) if p['category'] else ''}</span><span class="post-teaser-title">{e(p['title'])}</span><span class="post-excerpt">{e(p['excerpt'])}</span></span>
 </a>"""
+
+
+def post_teaser():
+    return "".join(post_card(p) for p in POSTS[:3])
 
 
 def hero_title():
@@ -181,8 +264,8 @@ def build_home():
   </div>
 </section>
 <section class="wrap blog-teaser">
-  <div class="section-head"><h2>From the blog</h2></div>
-  {post_teaser()}
+  <div class="section-head"><h2>From the blog</h2><a class="mono link-arrow" href="/blog/">All posts →</a></div>
+  <div class="post-list">{post_teaser()}</div>
 </section>"""
     page("/", "", body, active="home")
 
@@ -256,20 +339,69 @@ def build_items():
         page(f"/portfolio-item/{g['slug']}/", it["title"], body, active="portfolio", desc=plain[:155] or it["title"], image=it["thumb"])
 
 
-def build_post():
-    p = SITE["post"]
-    body_html = re.sub(r"^\s*Meet David Aguilar\.\s*", "", p["body_html"])
+def build_blog():
+    cats = sorted({p["category"] for p in POSTS if p["category"]})
+    filters = ""
+    if len(cats) > 1:
+        filters = '<div class="blog-filters mono" role="group" aria-label="Filter by category"><button type="button" aria-pressed="true" data-cat="">All</button>' + \
+                  "".join(f'<button type="button" aria-pressed="false" data-cat="{e(c)}">{e(c)}</button>' for c in cats) + "</div>"
+    cards = "".join(f'<div data-cat="{e(p["category"])}">{post_card(p, i > 3)}</div>' for i, p in enumerate(POSTS))
     body = f"""
+<section class="wrap page-head blog-head">
+  <h1>Blog</h1>
+  <p class="lead">Notes on product, play, learning and the people who make them better.</p>
+  {filters}
+</section>
+<section class="wrap"><div class="post-list" data-blog-list>{cards or '<p class="lead">No posts yet.</p>'}</div></section>"""
+    page("/blog/", "Blog", body, active="blog", desc="Blog by Yannick Dupont — product development, learning through play, LEGO Education and more.")
+
+    for i, p in enumerate(POSTS):
+        newer = POSTS[i - 1] if i > 0 else None
+        older = POSTS[i + 1] if i + 1 < len(POSTS) else None
+        tags = f'<p class="tags mono small">{e(p["tags"])}</p>' if p["tags"] else ""
+        hero = f'<img class="post-image" src="{p["image"]}" alt="{e(p["image_alt"])}">' if p["image"] else ""
+        nav = f"""<nav class="item-nav wrap" aria-label="Posts">
+  {f'<a class="prev" href="{older["url"]}">← Older</a>' if older else '<span></span>'}
+  <a class="all mono" href="/blog/">All posts</a>
+  {f'<a class="next" href="{newer["url"]}">Newer →</a>' if newer else '<span></span>'}
+</nav>"""
+        body = f"""
 <article class="wrap post">
-  <p class="mono small">February 6, 2025 · {e(p['category'])}</p>
+  <p class="mono small">{nice_date(p['date'])}{' · ' + e(p['category']) if p['category'] else ''}</p>
   <h1>{e(p['title'])}</h1>
-  <img class="post-image" src="{p['images'][0]}" alt="David Aguilar">
-  <div class="prose">{body_html}</div>
-  <p class="tags mono small">Design, LEGO</p>
-</article>"""
-    page("/2025/02/06/the-lense-behind-all-of-our-little-lives/", p["title"], body,
-         desc="David Aguilar (#HandSolo) and the LEGO Education SPIKE Prime ideation session.")
-    page("/blog/", "Blog", f'<section class="wrap page-head"><h1>Blog</h1></section><section class="wrap">{post_teaser()}</section>')
+  {hero}
+  <div class="prose">{p['body']}</div>
+  {tags}
+</article>
+{nav}"""
+        page(p["url"], p["title"], body, active="blog", desc=p["excerpt"], image=p["image"])
+
+
+def build_feed():
+    from email.utils import format_datetime
+    from datetime import datetime, timezone
+    items = ""
+    for p in POSTS[:20]:
+        d = format_datetime(datetime.strptime(p["date"], "%Y-%m-%d").replace(tzinfo=timezone.utc))
+        items += f"""  <item>
+    <title>{e(p['title'])}</title>
+    <link>{URL}{p['url']}</link>
+    <guid>{URL}{p['url']}</guid>
+    <pubDate>{d}</pubDate>
+    <description>{e(p['excerpt'])}</description>
+  </item>
+"""
+    xml = f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+  <title>Yannick Dupont — Blog</title>
+  <link>{URL}/blog/</link>
+  <description>Notes on product, play and learning.</description>
+  <language>en</language>
+{items}</channel>
+</rss>
+"""
+    open(os.path.join(ROOT, "feed.xml"), "w", encoding="utf-8").write(xml)
 
 
 def build_flipbooks():
@@ -317,7 +449,7 @@ def build_404():
 
 
 def build_sitemap():
-    paths = ["/", "/portfolio/", "/contact-me/", "/blog/", "/2025/02/06/the-lense-behind-all-of-our-little-lives/"]
+    paths = ["/", "/portfolio/", "/contact-me/", "/blog/"] + [p["url"] for p in POSTS]
     paths += [f"/portfolio-item/{g['slug']}/" for g in SITE["grid"]]
     paths += [f"/flipbook/{s}/" for s in SITE["flipbooks"]]
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -327,7 +459,10 @@ def build_sitemap():
 
 
 if __name__ == "__main__":
-    for d in ("portfolio", "portfolio-item", "flipbook", "contact-me", "blog", "2025"):
+    generated = {"portfolio", "portfolio-item", "flipbook", "contact-me", "blog"}
+    generated |= {p["url"].strip("/").split("/")[0] for p in POSTS}
+    generated -= {"", "assets", "content", ".git", ".vercel"}  # never wipe source folders
+    for d in generated:
         shutil.rmtree(os.path.join(ROOT, d), ignore_errors=True)
-    build_home(); build_portfolio(); build_items(); build_post(); build_flipbooks(); build_contact(); build_404(); build_sitemap()
+    build_home(); build_portfolio(); build_items(); build_blog(); build_feed(); build_flipbooks(); build_contact(); build_404(); build_sitemap()
     print("Built.")

@@ -38,6 +38,17 @@
     onScroll();
   }
 
+  // Blog category filter
+  var filters = document.querySelectorAll('.blog-filters button');
+  var list = document.querySelector('[data-blog-list]');
+  filters.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var cat = b.dataset.cat;
+      filters.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+      list.querySelectorAll(':scope > div').forEach(function (d) { d.hidden = !!cat && d.dataset.cat !== cat; });
+    });
+  });
+
   // Image sliders
   document.querySelectorAll('[data-slider]').forEach(function (s) {
     // The track never scrolls on its own (overflow: hidden); only arrows, keys and swipes move it.
