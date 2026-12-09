@@ -40,17 +40,34 @@
 
   // Image sliders
   document.querySelectorAll('[data-slider]').forEach(function (s) {
+    // The track never scrolls on its own (overflow: hidden); only arrows, keys and swipes move it.
     var track = s.querySelector('.slides');
     var n = track.children.length;
     var cur = s.querySelector('[data-current]');
-    function index() { return Math.round(track.scrollLeft / track.clientWidth); }
-    function go(i) { i = (i + n) % n; track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' }); }
-    s.querySelector('.prev').addEventListener('click', function () { go(index() - 1); });
-    s.querySelector('.next').addEventListener('click', function () { go(index() + 1); });
+    var i = 0;
+    function go(next, smooth) {
+      i = (next + n) % n;
+      track.scrollTo({ left: i * track.clientWidth, behavior: smooth === false ? 'auto' : 'smooth' });
+      cur.textContent = i + 1;
+    }
+    s.querySelector('.prev').addEventListener('click', function () { go(i - 1); });
+    s.querySelector('.next').addEventListener('click', function () { go(i + 1); });
     track.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowLeft') { e.preventDefault(); go(index() - 1); }
-      if (e.key === 'ArrowRight') { e.preventDefault(); go(index() + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(i - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(i + 1); }
     });
-    track.addEventListener('scroll', function () { cur.textContent = index() + 1; }, { passive: true });
+    // Block trackpad / wheel scrolling inside the box; the page scrolls instead.
+    track.addEventListener('wheel', function (e) {
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) e.preventDefault();
+    }, { passive: false });
+    // Touch swipe
+    var x0 = null;
+    track.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    track.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) go(dx < 0 ? i + 1 : i - 1);
+    }, { passive: true });
+    window.addEventListener('resize', function () { go(i, false); });
   });
 })();

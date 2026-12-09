@@ -193,10 +193,13 @@ body.menu-open { overflow: hidden; }
 
 /* ---------- project page ---------- */
 .slider { position: relative; border: 1px solid var(--line); background: var(--card-bg); }
-.slides { list-style: none; margin: 0; padding: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
-.slides::-webkit-scrollbar { display: none; }
-.slides li { flex: 0 0 100%; scroll-snap-align: center; display: grid; place-items: center; aspect-ratio: 16/10; max-height: 76vh; padding: clamp(8px, 2vw, 24px); }
-.slides img { max-height: 100%; width: auto; max-width: 100%; object-fit: contain; }
+.slider { overflow: hidden; }
+.slides {
+  list-style: none; margin: 0; padding: 0; display: flex; overflow: hidden;
+  height: min(76vh, 62vw); touch-action: pan-y;
+}
+.slides li { flex: 0 0 100%; height: 100%; padding: clamp(12px, 3vw, 40px) clamp(44px, 6vw, 80px); }
+.slides img { width: 100%; height: 100%; object-fit: contain; }
 .slider-btn {
   position: absolute; top: 50%; transform: translateY(-50%); border: 0; background: none; font-size: 34px; line-height: 1;
   color: var(--ink); cursor: pointer; padding: 12px;
