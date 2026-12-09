@@ -4,7 +4,7 @@
 Usage:  python3 build.py
 Edit the content files (or the HOME data below), re-run, commit. No dependencies.
 """
-import html, json, os, re, shutil
+import hashlib, html, json, os, re, shutil
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = json.load(open(os.path.join(ROOT, "content", "site.json"), encoding="utf-8"))
@@ -40,6 +40,16 @@ HOME = {
 }
 
 e = html.escape
+
+
+def versioned(rel):
+    """Append a content hash so browsers fetch the file again whenever it changes."""
+    digest = hashlib.sha1(open(os.path.join(ROOT, rel.lstrip("/")), "rb").read()).hexdigest()[:10]
+    return f"{rel}?v={digest}"
+
+
+CSS = versioned("/assets/css/style.css")
+JS = versioned("/assets/js/main.js")
 DEFAULT_DESC = "Yannick Dupont — bilingual, bicontinental product manager, LEGO designer, innovation director and card game inventor."
 
 
@@ -69,7 +79,7 @@ def page(path, title, body, *, desc=DEFAULT_DESC, active="", image=None):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@100;200;300;400;500;600;700&family=Roboto+Mono:wght@300;400&family=Roboto:ital,wght@0,400;0,500;1,400&display=swap">
-<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="{CSS}">
 <script>try{{var t=localStorage.getItem('yd-theme');if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 </head>
 <body>
@@ -107,7 +117,7 @@ def page(path, title, body, *, desc=DEFAULT_DESC, active="", image=None):
   </div>
 </footer>
 <a href="#main" class="to-top" aria-label="Back to top"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M20 3 3 22h11v23h12V22h11z"/></svg></a>
-<script src="/assets/js/main.js" defer></script>
+<script src="{JS}" defer></script>
 </body>
 </html>
 """
