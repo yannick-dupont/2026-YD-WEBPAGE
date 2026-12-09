@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jira Knows Every Ticket. Nobody Knows the Plan. – Yannick Dupont</title>
+<meta name="description" content="Jira is great at tracking tickets, but no tool plugged into it gives a clear overview of the work ahead. So I built a single-page board that shows the order, the quarters and the parking lot on one screen.">
+<link rel="canonical" href="https://yannickdupont.com/blog/jira-knows-every-ticket/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jira Knows Every Ticket. Nobody Knows the Plan. – Yannick Dupont">
+<meta property="og:description" content="Jira is great at tracking tickets, but no tool plugged into it gives a clear overview of the work ahead. So I built a single-page board that shows the order, the quarters and the parking lot on one screen.">
+<meta property="og:image" content="https://yannickdupont.com/assets/img/blog-idea-ranking-board-dark.webp">
+<meta property="og:url" content="https://yannickdupont.com/blog/jira-knows-every-ticket/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Yannick Dupont — Blog" href="/feed.xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@100;200;300;400;500;600;700&family=Roboto+Mono:wght@300;400&family=Roboto:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="/assets/css/style.css?v=6250b58f8d">
+<script>try{var t=localStorage.getItem('yd-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="site-header">
+  <a class="logo" href="/" aria-label="Yannick Dupont — home"><img src="/assets/img/logo.webp" alt="" width="81" height="40"></a>
+  <nav class="main-nav" aria-label="Main"><a href="/">Home</a><a href="/portfolio/">Portfolio</a><a href="/blog/" aria-current=page>Blog</a><a href="/contact-me/">Contact me</a></nav>
+  <div class="header-tools">
+    <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false"><span class="knob"></span></button>
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="fullscreen-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="fullscreen-menu" id="fullscreen-menu" hidden>
+  <nav aria-label="Menu"><a href="/">Home</a><a href="/portfolio/">Portfolio</a><a href="/blog/" aria-current=page>Blog</a><a href="/contact-me/">Contact me</a></nav>
+  <p class="mono"><a href="mailto:you@example.com">you@example.com</a></p>
+</div>
+<main id="main">
+
+<article class="wrap post">
+  <p class="mono small">December 9, 2026 · Product Development</p>
+  <h1>Jira Knows Every Ticket. Nobody Knows the Plan.</h1>
+  <img class="post-image" src="/assets/img/blog-idea-ranking-board-dark.webp" alt="An idea ranking board in dark mode: ranked idea cards grouped into coloured quarter boxes under a month timeline, with a parking lot row below">
+  <div class="prose"><p>Here's a question I get every week: <em>“So what are we doing next quarter?”</em></p>
+<p>It sounds simple. It should take ten seconds to answer. Instead, it usually takes a meeting.</p>
+<h2>The problem</h2>
+<p>Every piece of work is in Jira. Every epic, every story, every bug, every status. Jira knows <em>everything</em>.</p>
+<p>And still, no tool connected to Jira gives a good overview of the work to be done. I’ve tried a lot of them. Here’s what keeps going wrong:</p>
+<ul><li><strong>Boards show status, not priority.</strong> A Kanban board tells you what’s <em>in progress</em>. It doesn’t tell you what matters most, or what comes after.</li><li><strong>Timelines show dates, not order.</strong> Gantt-style views put a start and end date on every bar. The plan looks precise, and it’s out of date by Thursday.</li><li><strong>Roadmap add-ons mirror the backlog.</strong> They draw a prettier picture of the same epic hierarchy. If the backlog is a mess, the roadmap is a coloured mess.</li><li><strong>Ideas without tickets don’t exist.</strong> Half of the roadmap conversation is about things nobody has written a ticket for yet. In Jira, they’re invisible.</li><li><strong>The workarounds go stale.</strong> So we build a spreadsheet. Then a slide. Then another slide. A month later, nobody knows which one is the truth.</li></ul>
+<p>The result? Everybody has a piece of the picture. Nobody has the picture.</p>
+<h2>What I actually needed</h2>
+<p>When I wrote down what I wanted, the list was short:</p>
+<ul><li><strong>One screen.</strong> The whole plan, readable in thirty seconds.</li><li><strong>A ranking, not a schedule.</strong> There is exactly one #1. Then a #2. No ties, no “everything is high priority.”</li><li><strong>Quarters drawn around the order</strong>, not dates stamped on every card.</li><li><strong>Room for ideas without a ticket.</strong></li><li><strong>A parking lot.</strong> An honest place for “not now”, still visible, out of the order.</li><li><strong>Colour by theme</strong>, so you see the balance of the plan at a glance.</li><li><strong>Moving something is a drag</strong>, not a form.</li></ul>
+<h2>The solution: an idea ranking board</h2>
+<p>So I built one. It’s a single web page with two rows: <strong>Roadmap</strong> and <strong>Parking lot</strong>.</p>
+<figure><img src="/assets/img/blog-idea-ranking-board-light.webp" alt="The idea ranking board in light mode, with the same cards, quarters and month timeline" loading="lazy"><figcaption>The idea ranking board in light mode, with the same cards, quarters and month timeline</figcaption></figure>
+<p>Here’s how it works:</p>
+<ul><li><strong>Every card is an idea</strong>, with a title, a short note, a category, and optional details: a Jira ticket key, a dependency, a team, a size (S to XL) and a status with a coloured dot.</li><li><strong>Cards are ranked left to right.</strong> The number above each card is its rank. Drag a card along the row to change its rank, or down to the parking lot to set it aside.</li><li><strong>Quarters wrap around the cards.</strong> Each quarter is a coloured box around a run of consecutive ideas, labelled like “Q3 Oct–Dec 26 · 6 ideas”. Move a boundary by dragging a card across it, or with the little arrows on the label.</li><li><strong>A month timeline runs across the top</strong>, lined up with the quarters, with a dot on the current month.</li><li><strong>Colour means category.</strong> The filter chips at the top show how many ideas sit in each theme. Click one and everything else fades out.</li><li><strong>The parking lot has no quarters</strong>, on purpose. It’s where good ideas wait without pretending to be scheduled.</li></ul>
+<p>It’s a single HTML file. No server, no login, no plugin to approve. The board saves itself in the browser, and you can export it to JSON to share it or keep a copy. It comes in dark and light mode, because some of us present on projectors.</p>
+<h2>Why a ranking beats a schedule</h2>
+<p>The magic isn’t the colours. It’s the constraint.</p>
+<p>When everything is in one row, you <strong>can’t</strong> have two #1s. Putting something at #3 means pushing something else to #4, and everybody can see it. The trade-off is out in the open, not hidden in a backlog filter.</p>
+<p>The quarter labels do the rest. “Q3 · 9 ideas” for a team that ships four a quarter is a conversation you have <em>now</em>, not in September.</p>
+<p>And the parking lot makes “no” feel less like a rejection. The idea is still on the board. It just isn’t in the order.</p>
+<h2>Jira still does the work</h2>
+<p>This isn’t a Jira replacement. Jira stays the source of truth for <strong>execution</strong>: tickets, sprints, who’s doing what. The board is the source of truth for <strong>order</strong>: what comes next, and why.</p>
+<p>The ticket key on each card is the bridge between the two. Next on my list: reading each card’s status straight from Jira through that key, without ever letting Jira decide the order.</p>
+<blockquote><p>A plan nobody can read in thirty seconds isn’t a plan. It’s a filing system.</p></blockquote></div>
+  <p class="tags mono small">Roadmap, Prioritization, Jira, Product Management</p>
+</article>
+<nav class="item-nav wrap" aria-label="Posts">
+  <a class="prev" href="/2025/02/06/the-lense-behind-all-of-our-little-lives/">← Older</a>
+  <a class="all mono" href="/blog/">All posts</a>
+  <a class="next" href="/blog/agile-betrayed-us-shape-up/">Newer →</a>
+</nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-box">
+    <div>
+      <a href="/" class="footer-logo" aria-label="Home"><img src="/assets/img/logo.webp" alt="" width="122" height="60" loading="lazy"></a>
+      <p class="mono"><a href="mailto:you@example.com">you@example.com</a></p>
+      <p class="mono"><a href="https://www.linkedin.com/in/yannick-dupont/" target="_blank" rel="noopener">LI.</a></p>
+    </div>
+    <div>
+      <p class="mono big">Montreal, Canada</p>
+      <p class="mono big">Billund, Denmark</p>
+    </div>
+    <div class="footer-hello">
+      <p class="display">Really nice to meet you!!</p>
+      <p class="mono small">© 2026 Yannick Dupont, All Rights Reserved</p>
+    </div>
+  </div>
+</footer>
+<a href="#main" class="to-top" aria-label="Back to top"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M20 3 3 22h11v23h12V22h11z"/></svg></a>
+<script src="/assets/js/main.js?v=1e01da511d" defer></script>
+</body>
+</html>
