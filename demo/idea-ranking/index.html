@@ -201,8 +201,14 @@ const STORE = 'roadmap-tool.v2';
 const DEPS = ['No Dependency','Design Dependency','Content Dependency','Print Dependency','Platform Dependency'];
 const TEAMS = ['Design','Web dev','Content','Print'];
 const SIZES = ['S','M','L','XL'];
-const STATUS = {'Not started':'#4d8dff','Discovery':'#9b6bff','In progress':'#ffc400','Parking':'#9aa3b2','Done':'#2fd46b'};
-const UNGROUPED = {id:'', name:'Ungrouped', color:'#6b7280'};
+const STATUS = {'Not started':'#00bff0','Discovery':'#9b7bff','In progress':'#ffc400','Parking':'#a6a6a6','Done':'#2ec27e'};
+const UNGROUPED = {id:'', name:'Ungrouped', color:'#a6a6a6'};
+/* Website palette: orange #e84500 and the doodles' blue #00bff0, plus flat brights that all take black text. */
+const CAT_COLORS = ['#e84500','#2ec27e','#ff6fa5','#ffc400','#9b7bff','#2f6bff','#00bff0','#ffa36b','#a6a6a6'];
+const Q_COLORS = ['#00bff0','#e84500','#ffc400','#9b7bff','#2ec27e','#ff6fa5'];
+/* Boards saved with the first, neon palette are moved onto the new one (only untouched default colours). */
+const OLD_CAT = Object.fromEntries(['#7cc4ff','#3ee07a','#ff4fa3','#ffe14d','#d65cff','#ff9f43','#2de2e6','#a3ff4f','#ff5d6c'].map((c, i) => [c, CAT_COLORS[i]]).concat([['#4da3ff','#00bff0']]));
+const OLD_Q = Object.fromEntries(['#4da3ff','#b45cff','#3ee07a','#ffb020','#ff4fa3','#2de2e6'].map((c, i) => [c, Q_COLORS[i]]));
 const uid = p => p + Math.random().toString(36).slice(2, 9);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $ = s => document.querySelector(s);
@@ -210,13 +216,13 @@ const $ = s => document.querySelector(s);
 /* ---------------- sample data ---------------- */
 function sample() {
   const cats = [
-    {id:'c1', name:'Shop & Checkout', color:'#7cc4ff'},
-    {id:'c2', name:'Deck Pages', color:'#3ee07a'},
-    {id:'c3', name:'Card Gallery', color:'#ff4fa3'},
-    {id:'c4', name:'Design System', color:'#4da3ff'},
-    {id:'c5', name:'Content', color:'#ffe14d'},
-    {id:'c6', name:'Community', color:'#d65cff'},
-    {id:'c7', name:'Analytics', color:'#ff9f43'},
+    {id:'c1', name:'Shop & Checkout', color:'#e84500'},
+    {id:'c2', name:'Deck Pages', color:'#2ec27e'},
+    {id:'c3', name:'Card Gallery', color:'#ff6fa5'},
+    {id:'c4', name:'Design System', color:'#00bff0'},
+    {id:'c5', name:'Content', color:'#ffc400'},
+    {id:'c6', name:'Community', color:'#9b7bff'},
+    {id:'c7', name:'Analytics', color:'#2f6bff'},
   ];
   const cards = {};
   const mk = (cat, title, note, extra = {}) => {
@@ -257,10 +263,10 @@ function sample() {
   return {
     version:1, categories:cats, cards, parking,
     quarters:[
-      {id:'q1', name:'Q2', range:'Jul–Sep 26', color:'#4da3ff', cards:q2},
-      {id:'q2', name:'Q3', range:'Oct–Dec 26', color:'#b45cff', cards:q3},
-      {id:'q3', name:'Q4', range:'Jan–Mar 27', color:'#3ee07a', cards:q4},
-      {id:'q4', name:'Q1', range:'Apr–Jun 27', color:'#ffb020', cards:q1},
+      {id:'q1', name:'Q2', range:'Jul–Sep 26', color:'#00bff0', cards:q2},
+      {id:'q2', name:'Q3', range:'Oct–Dec 26', color:'#e84500', cards:q3},
+      {id:'q3', name:'Q4', range:'Jan–Mar 27', color:'#ffc400', cards:q4},
+      {id:'q4', name:'Q1', range:'Apr–Jun 27', color:'#9b7bff', cards:q1},
     ],
   };
 }
@@ -277,7 +283,8 @@ function normalise(s) {
   // drop dangling ids, add orphan cards to the parking lot
   const seen = new Set();
   const keep = arr => (arr || []).filter(id => s.cards[id] && !seen.has(id) && seen.add(id));
-  s.quarters.forEach(q => { q.cards = keep(q.cards); });
+  s.quarters.forEach(q => { q.cards = keep(q.cards); q.color = OLD_Q[String(q.color).toLowerCase()] || q.color; });
+  s.categories.forEach(c => { c.color = OLD_CAT[String(c.color).toLowerCase()] || c.color; });
   s.parking = keep(s.parking);
   Object.keys(s.cards).forEach(id => { if (!seen.has(id)) s.parking.push(id); });
   return s;
@@ -653,7 +660,7 @@ function editCategories() {
     state.categories = rows.map(r => ({id:r.dataset.id, name:r.querySelector('[name=name]').value.trim() || 'Untitled', color:r.querySelector('[name=color]').value}));
     [...ui.cats].forEach(id => { if (id && !keep.has(id)) ui.cats.delete(id); });
   });
-  const palette = ['#7cc4ff','#3ee07a','#ff4fa3','#ffe14d','#d65cff','#ff9f43','#2de2e6','#a3ff4f','#ff5d6c'];
+  const palette = CAT_COLORS;
   form.querySelector('#addRow').onclick = () => {
     const c = {id:uid('c'), name:'New category', color:palette[form.querySelectorAll('.mrow').length % palette.length]};
     form.querySelector('#rows').insertAdjacentHTML('beforeend', row(c));
@@ -663,7 +670,7 @@ function editCategories() {
 
 function addQuarter() {
   const last = state.quarters[state.quarters.length - 1];
-  const colors = ['#4da3ff','#b45cff','#3ee07a','#ffb020','#ff4fa3','#2de2e6'];
+  const colors = Q_COLORS;
   state.quarters.push({id:uid('q'), name:'Q?', range:'', color:colors[state.quarters.length % colors.length], cards:[]});
   render(); editQuarters();
 }
@@ -695,7 +702,7 @@ function editQuarters() {
     state.quarters.forEach(q => { if (!keep.has(q.id)) state.parking.push(...q.cards); });
     state.quarters = next;
   });
-  const colors = ['#4da3ff','#b45cff','#3ee07a','#ffb020','#ff4fa3','#2de2e6'];
+  const colors = Q_COLORS;
   form.querySelector('#addRow').onclick = () => {
     form.querySelector('#rows').insertAdjacentHTML('beforeend', row({id:uid('q'), name:'Q?', range:'', color:colors[form.querySelectorAll('.mrow').length % colors.length], cards:[]}));
   };
