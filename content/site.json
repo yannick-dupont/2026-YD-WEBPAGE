@@ -1,6 +1,14 @@
 {
  "grid": [
   {
+   "slug": "professional-skill-development",
+   "title": "Professional Skill Development",
+   "categories": [
+    "Software Development"
+   ],
+   "thumb": "/assets/img/placeholder-professional-skill-development.webp"
+  },
+  {
    "slug": "maple-card-game",
    "title": "Maple Card Game",
    "categories": [
@@ -447,6 +455,21 @@
      "href": null
     }
    ]
+  },
+  "professional-skill-development": {
+   "slug": "professional-skill-development",
+   "title": "Professional Skill Development",
+   "categories": [
+    "Software Development"
+   ],
+   "thumb": "/assets/img/placeholder-professional-skill-development.webp",
+   "pdf": null,
+   "gallery": [
+    "/assets/img/placeholder-professional-skill-development.webp"
+   ],
+   "inline_images": [],
+   "body_html": "<p>Project details coming soon.</p>",
+   "info": []
   }
  },
  "post": {
