@@ -68,7 +68,7 @@ def page(path, title, body, *, desc=DEFAULT_DESC, active="", image=None):
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@200;300;400;700&family=Roboto+Mono:wght@300;400&family=Roboto:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@100;200;300;400;500;600;700&family=Roboto+Mono:wght@300;400&family=Roboto:ital,wght@0,400;0,500;1,400&display=swap">
 <link rel="stylesheet" href="/assets/css/style.css">
 <script>try{{var t=localStorage.getItem('yd-theme');if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 </head>
@@ -132,6 +132,19 @@ def post_teaser():
 </a>"""
 
 
+def hero_title():
+    """Bold words pulse heavy→thin in sequence (150 ms apart); '~' marks words that stay thin."""
+    words = "I ~am ~a unique creative product ~manager, and I get the S*** done!".split()
+    out, n = [], 0
+    for w in words:
+        if w.startswith("~"):
+            out.append(f'<span class="thin" aria-hidden="true">{e(w[1:])}</span>')
+        else:
+            out.append(f'<span class="pulse" aria-hidden="true" style="--i:{n}"><span class="ghost">{e(w)}</span><span class="live">{e(w)}</span></span>')
+            n += 1
+    return " ".join(out)
+
+
 def build_home():
     rows = lambda rs: "".join(f"<li><h4>{e(t)}</h4><p>{e(s)}</p></li>" for t, s in rs)
     featured = [g for g in SITE["grid"] if g["slug"] in ("maple-card-game", "hmh-classcraft", "two-ways-about-it")]
@@ -139,7 +152,7 @@ def build_home():
 <section class="hero">
   <div class="hero-text">
     <p class="tagline mono"><span class="square"></span>Hej, I am Yannick!</p>
-    <h1 class="hero-title"><b>I</b> am a <b>unique creative product</b> manager, <b>and I get the</b> S*** done!</h1>
+    <h1 class="hero-title" aria-label="I am a unique creative product manager, and I get the S*** done!">{hero_title()}</h1>
     <a class="btn" href="/portfolio/">View more</a>
   </div>
   <img class="hero-portrait" src="{G['portrait']}" alt="Portrait of Yannick Dupont" width="1200" height="1793">
