@@ -42,6 +42,8 @@ When I wrote down what I wanted, the list was short:
 
 So I built one. It’s a single web page with two rows: **Roadmap** and **Parking lot**.
 
+**[Try the live demo →](/demo/idea-ranking/)** It runs in your browser with sample ideas. Drag things around, add your own, break it. Nothing leaves your device.
+
 ![The idea ranking board in light mode, with the same cards, quarters and month timeline](/assets/img/blog-idea-ranking-board-light.webp)
 
 Here’s how it works:
@@ -70,5 +72,7 @@ And the parking lot makes “no” feel less like a rejection. The idea is still
 This isn’t a Jira replacement. Jira stays the source of truth for **execution**: tickets, sprints, who’s doing what. The board is the source of truth for **order**: what comes next, and why.
 
 The ticket key on each card is the bridge between the two. Next on my list: reading each card’s status straight from Jira through that key, without ever letting Jira decide the order.
+
+Want to see it for yourself? **[Open the idea ranking demo](/demo/idea-ranking/)**.
 
 > A plan nobody can read in thirty seconds isn’t a plan. It’s a filing system.

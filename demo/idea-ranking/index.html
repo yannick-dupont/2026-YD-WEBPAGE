@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idea Ranking · Demo · Yannick Dupont</title>
+<meta name="description" content="Live demo of an idea ranking board: rank ideas, wrap them into quarters and park the rest. Everything stays in your browser.">
+<link rel="icon" href="/assets/img/logo.webp">
+<style>
+:root{
+  --bg:#0b0b0f; --panel:#121218; --card:#1a1a21; --card-2:#202029;
+  --line:#2c2c38; --line-2:#3a3a48; --text:#ecedf3; --muted:#9a9cab; --faint:#6c6e7d;
+  --accent:#3ee07a; --danger:#ff5d6c;
+  --font:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --topbar:rgba(11,11,15,.94); --pill:#15151b; --hover:#5a5a6c; --link:#7fb2ff;
+  --shadow:0 6px 16px rgba(0,0,0,.35); --park:rgba(255,255,255,.015); --ph:#6e6e85;
+  --glow:1; --tint:16%; --cat-ink:#0b0b10;
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#f3f4f8; --panel:#ffffff; --card:#ffffff; --card-2:#f1f2f6;
+  --line:#e1e3ea; --line-2:#cdd0da; --text:#16171d; --muted:#5c5f6e; --faint:#9a9daa;
+  --accent:#12a150; --danger:#d63045;
+  --topbar:rgba(243,244,248,.94); --pill:#f4f5f8; --hover:#9fa3b2; --link:#2563eb;
+  --shadow:0 2px 8px rgba(20,22,40,.08),0 1px 2px rgba(20,22,40,.06); --park:rgba(0,0,0,.02); --ph:#a5a9b8;
+  --glow:.45; --tint:10%;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:12px/1.35 var(--font)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:20;background:var(--topbar);backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line);padding:10px 16px 8px}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:15px;letter-spacing:-.01em;margin-right:4px}
+.ver{font:600 10px var(--mono);color:var(--muted);border:1px solid var(--line-2);border-radius:5px;padding:1px 5px}
+.spacer{flex:1}
+.btn{background:var(--card);border:1px solid var(--line-2);border-radius:7px;padding:6px 10px;font-weight:600;white-space:nowrap}
+.btn:hover{border-color:var(--hover);background:var(--card-2)}
+.btn.primary{border-color:var(--accent);color:var(--accent);box-shadow:0 0 10px rgba(62,224,122,.25)}
+.btn.danger{border-color:#5c2830;color:var(--danger)}
+.btn.small{padding:3px 8px;font-size:11px}
+.search{background:var(--panel);border:1px solid var(--line-2);border-radius:7px;padding:6px 10px;width:220px}
+.search:focus,.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--accent)}
+.chips{margin-top:8px}
+.chips .label{color:var(--muted);font-weight:600;margin-right:2px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line-2);
+  border-radius:999px;padding:4px 10px;font-weight:600;user-select:none}
+.chip .dot{width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 6px var(--c)}
+.chip .n{color:var(--muted);font-weight:700}
+.chip.on{border-color:var(--c);box-shadow:0 0 0 1px var(--c),0 0 10px color-mix(in srgb,var(--c) 45%,transparent)}
+.chip.on .n{color:var(--text)}
+.toggle{display:inline-flex;align-items:center;gap:5px;color:var(--muted)}
+.link{background:none;border:0;color:var(--link);text-decoration:underline;padding:0 2px}
+.stats{margin-top:8px;color:var(--muted)}
+.stats b{color:var(--text)}
+
+/* ---------- lanes ---------- */
+main{padding:6px 0 40px}
+.lane{padding:14px 0 6px}
+.lane-head{display:flex;align-items:baseline;gap:10px;padding:0 16px 4px}
+.lane-head h2{margin:0;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.lane-head .sub{color:var(--muted)}
+.scroller{overflow-x:auto;overflow-y:hidden;padding:18px 16px 14px;scrollbar-color:var(--line-2) transparent}
+.scroller::-webkit-scrollbar{height:6px}
+.scroller::-webkit-scrollbar-thumb{background:var(--line-2);border-radius:3px}
+.track{display:flex;align-items:stretch;gap:14px;width:max-content;min-height:120px}
+.lane.parking .track{background:var(--park);border:1px dashed var(--line-2);border-radius:14px;padding:10px 12px}
+
+/* quarter wraps */
+.wrap{--q:#4da3ff;position:relative;border:2px solid var(--q);border-radius:16px;
+  background:color-mix(in srgb,var(--q) var(--tint),transparent);
+  box-shadow:0 0 calc(14px * var(--glow)) color-mix(in srgb,var(--q) 40%,transparent),inset 0 0 22px color-mix(in srgb,var(--q) 12%,transparent);
+  padding:20px 12px 12px}
+.wrap-tab{position:absolute;top:-13px;left:14px;display:flex;align-items:center;gap:4px;background:var(--bg);
+  border:2px solid var(--q);border-radius:999px;padding:2px 4px 2px 10px;white-space:nowrap;
+  box-shadow:0 0 10px color-mix(in srgb,var(--q) 45%,transparent)}
+.wrap-tab .qname{font-weight:800;background:none;border:0;padding:0;display:flex;gap:6px;align-items:baseline}
+.wrap-tab .qname span{font-weight:600;color:var(--muted)}
+.wrap-tab .qname:hover span{color:var(--text)}
+.wrap-tab .edge{background:none;border:1px solid transparent;border-radius:999px;width:20px;height:18px;
+  line-height:14px;color:var(--q);font-weight:800;padding:0}
+.wrap-tab .edge:hover{border-color:var(--q)}
+.wrap-tab .edge[disabled]{opacity:.2;cursor:default;border-color:transparent}
+
+.list{display:flex;gap:12px;align-items:flex-start;min-height:110px;min-width:170px}
+
+/* month timeline above the roadmap row */
+.qcol{display:flex;flex-direction:column;gap:22px}
+.qcol > .wrap{flex:1}
+.months{display:flex;height:26px;border-bottom:2px solid color-mix(in srgb,var(--q) 70%,transparent);margin:0 2px}
+.month{flex:1;position:relative;display:flex;align-items:center;justify-content:center;
+  border-left:1px solid var(--line-2);font:700 10.5px var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.month:first-child{border-left:2px solid color-mix(in srgb,var(--q) 70%,transparent)}
+.month:last-child{border-right:2px solid color-mix(in srgb,var(--q) 70%,transparent)}
+.month.now{color:var(--text);background:color-mix(in srgb,var(--q) 14%,transparent)}
+.month.now::after{content:"";position:absolute;bottom:-6px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;
+  background:var(--q);box-shadow:0 0 8px var(--q);border:2px solid var(--bg)}
+.empty-hint{align-self:center;color:var(--faint);font-style:italic;padding:0 12px;pointer-events:none}
+
+/* cards */
+.slot{position:relative;padding-top:16px;flex:0 0 auto}
+.rank{position:absolute;top:0;left:2px;font:800 11px var(--font);color:var(--muted)}
+.card{--c:#7cc4ff;width:226px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--c);
+  border-radius:9px;padding:9px 10px 10px;cursor:grab;user-select:none;
+  box-shadow:var(--shadow);transition:opacity .15s,filter .15s,border-color .15s}
+.card:hover{border-color:var(--hover);border-left-color:var(--c)}
+.cat{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  background:var(--c);color:var(--cat-ink);font-weight:700;font-size:10.5px;border-radius:999px;padding:2px 9px;margin-bottom:6px;
+  box-shadow:0 0 8px color-mix(in srgb,var(--c) 50%,transparent)}
+.title{font-weight:800;font-size:12.5px;line-height:1.25;margin:0 0 4px}
+.note{color:var(--muted);font-size:11.5px;margin:0 0 7px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.note.ph{color:var(--faint)}
+.pills{display:flex;flex-wrap:wrap;gap:5px}
+.pill{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line-2);background:var(--pill);border-radius:6px;
+  padding:2px 7px;font-weight:700;font-size:11px;white-space:nowrap}
+.pill.mono{font-family:var(--mono);letter-spacing:.02em}
+.pill.empty{border-style:dashed;color:var(--faint);font-weight:600}
+.pill .sd{width:7px;height:7px;border-radius:50%;background:var(--s)}
+.card.dim{opacity:.16;filter:grayscale(.8)}
+body.hide-dim .slot:has(.card.dim){display:none}
+.card.hit{border-color:var(--c);box-shadow:0 0 0 1px var(--c),0 0 14px color-mix(in srgb,var(--c) 40%,transparent)}
+
+/* drag */
+.slot.dragging{display:none}
+.placeholder{flex:0 0 auto;width:226px;margin-top:16px;border:2px dashed var(--ph);border-radius:9px;background:color-mix(in srgb,var(--text) 4%,transparent)}
+.ghost{position:fixed;z-index:100;pointer-events:none;transform:rotate(2deg) scale(1.03);opacity:.95;
+  box-shadow:0 18px 40px rgba(0,0,0,.6);cursor:grabbing}
+body.is-dragging,body.is-dragging *{cursor:grabbing !important}
+.list.over{outline:none}
+
+/* dialog */
+dialog{background:var(--panel);color:var(--text);border:1px solid var(--line-2);border-radius:12px;padding:0;
+  width:min(520px,calc(100vw - 32px));box-shadow:0 24px 60px rgba(0,0,0,.7)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.dlg-head{padding:14px 16px;border-bottom:1px solid var(--line);font-weight:800;font-size:14px}
+.dlg-body{padding:14px 16px;display:grid;gap:10px;max-height:65vh;overflow:auto}
+.dlg-foot{padding:12px 16px;border-top:1px solid var(--line);display:flex;gap:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field{display:grid;gap:4px}
+.field label{color:var(--muted);font-weight:600;font-size:11px}
+.field input,.field select,.field textarea{background:var(--bg);border:1px solid var(--line-2);border-radius:7px;padding:7px 9px;width:100%}
+.field textarea{min-height:70px;resize:vertical}
+.mrow{display:grid;grid-template-columns:34px 1fr auto auto;gap:8px;align-items:center}
+.mrow.q{grid-template-columns:34px 1fr 1fr auto auto auto auto}
+.mrow input[type=color]{width:34px;height:30px;padding:0;border:1px solid var(--line-2);border-radius:7px;background:none}
+.mrow input[type=text]{background:var(--bg);border:1px solid var(--line-2);border-radius:7px;padding:6px 8px;width:100%}
+.mrow .cnt{color:var(--muted);font-size:11px;min-width:44px;text-align:right}
+.hint{color:var(--muted);font-size:11px}
+:root[data-theme="light"] dialog{box-shadow:0 24px 60px rgba(20,22,40,.25)}
+:root[data-theme="light"] dialog::backdrop{background:rgba(20,22,40,.35)}
+:root[data-theme="light"] .ghost{box-shadow:0 18px 40px rgba(20,22,40,.25)}
+:root[data-theme="light"] .card.dim{opacity:.28}
+:root[data-theme="light"] .btn.primary{box-shadow:none;background:color-mix(in srgb,var(--accent) 8%,var(--card))}
+:root[data-theme="light"] .wrap-tab{background:var(--panel)}
+@media (max-width:640px){.search{width:100%}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="row">
+    <span class="brand">Idea Ranking</span><span class="ver">v1</span>
+    <a class="ver" href="/blog/jira-knows-every-ticket/" style="text-decoration:none" title="Read the article about this tool">← About this demo</a>
+    <input class="search" id="search" type="search" placeholder="Filter cards…" autocomplete="off">
+    <span class="spacer"></span>
+    <button class="btn primary" id="btnAdd">+ New idea</button>
+    <button class="btn" id="btnCats">Categories</button>
+    <button class="btn" id="btnQuarters">Quarters</button>
+    <button class="btn" id="btnExport">Export JSON</button>
+    <button class="btn" id="btnImport">Import JSON</button>
+    <button class="btn" id="btnTheme" title="Switch light / dark">☀ Light</button>
+    <button class="btn" id="btnReset" title="Replace the board with the sample data">Reset sample</button>
+    <input type="file" id="importFile" accept="application/json,.json" hidden>
+  </div>
+  <div class="row chips" id="chips"></div>
+  <div class="stats" id="stats"></div>
+</header>
+<main id="board"></main>
+
+<dialog id="dlg"><form method="dialog" id="dlgForm"></form></dialog>
+
+<script>
+(() => {
+'use strict';
+const STORE = 'roadmap-tool.v2';
+const DEPS = ['No Dependency','Design Dependency','Content Dependency','Print Dependency','Platform Dependency'];
+const TEAMS = ['Design','Web dev','Content','Print'];
+const SIZES = ['S','M','L','XL'];
+const STATUS = {'Not started':'#4d8dff','Discovery':'#9b6bff','In progress':'#ffc400','Parking':'#9aa3b2','Done':'#2fd46b'};
+const UNGROUPED = {id:'', name:'Ungrouped', color:'#6b7280'};
+const uid = p => p + Math.random().toString(36).slice(2, 9);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = s => document.querySelector(s);
+
+/* ---------------- sample data ---------------- */
+function sample() {
+  const cats = [
+    {id:'c1', name:'Shop & Checkout', color:'#7cc4ff'},
+    {id:'c2', name:'Deck Pages', color:'#3ee07a'},
+    {id:'c3', name:'Card Gallery', color:'#ff4fa3'},
+    {id:'c4', name:'Design System', color:'#4da3ff'},
+    {id:'c5', name:'Content', color:'#ffe14d'},
+    {id:'c6', name:'Community', color:'#d65cff'},
+    {id:'c7', name:'Analytics', color:'#ff9f43'},
+  ];
+  const cards = {};
+  const mk = (cat, title, note, extra = {}) => {
+    const id = uid('k');
+    cards[id] = {id, cat, title, note, ticket:'', dep:'', team:'', size:'', status:'', ...extra};
+    return id;
+  };
+  const q2 = [
+    mk('c4','Placeholder: homepage hero','Short description of the idea goes here.',{dep:'No Dependency',team:'Design',size:'L',status:'In progress'}),
+    mk('c1','Placeholder: product page','',{team:'Web dev',size:'M'}),
+  ];
+  const q3 = [
+    mk('c1','Placeholder: checkout flow','Short description of the idea goes here.',{ticket:'CARD-101',dep:'No Dependency',team:'Web dev',size:'S',status:'In progress'}),
+    mk('c2','Placeholder: deck landing page','A one or two line note about why this matters and what done looks like.',{ticket:'CARD-102',dep:'Design Dependency',team:'Design',size:'M',status:'In progress'}),
+    mk('c3','Placeholder: card gallery grid','Short description of the idea goes here.',{ticket:'CARD-103',dep:'No Dependency',team:'Web dev',size:'M',status:'In progress'}),
+    mk('c3','Placeholder: card detail view','Short description of the idea goes here.',{ticket:'CARD-104',dep:'Content Dependency',team:'Web dev',size:'M',status:'In progress'}),
+    mk('c4','Placeholder idea','',{team:'Design'}),
+    mk('c7','Placeholder: site analytics','Short description of the idea goes here.',{ticket:'CARD-105',dep:'No Dependency',team:'Web dev',size:'S',status:'Not started'}),
+  ];
+  const q4 = [
+    mk('c5','Placeholder: how-to-play guide','Short description of the idea goes here.',{team:'Content'}),
+    mk('c5','Placeholder content piece','',{team:'Content'}),
+    mk('c6','Placeholder: newsletter sign-up','A one or two line note about why this matters and what done looks like.',{dep:'Content Dependency',team:'Web dev',status:'Discovery'}),
+    mk('c2','Placeholder: second deck page','',{dep:'Print Dependency',team:'Design',size:'XL',status:'Discovery'}),
+    mk('c1','Placeholder: gift bundles','Short description of the idea goes here.',{ticket:'CARD-106',team:'Web dev',size:'M',status:'Not started'}),
+  ];
+  const q1 = [
+    mk('c6','Placeholder: community showcase','Short description of the idea goes here.',{ticket:'CARD-107',team:'Web dev',size:'L',status:'Discovery'}),
+    mk('c4','Placeholder idea','',{team:'Design'}),
+  ];
+  const parking = [
+    mk('c3','Placeholder: parked idea A','Short description of the idea goes here.',{ticket:'CARD-108',team:'Web dev',size:'XL',status:'Parking'}),
+    mk('c1','Placeholder: parked idea B','Short description of the idea goes here.',{ticket:'CARD-109',dep:'Platform Dependency',team:'Web dev',size:'M',status:'Done'}),
+    mk('c7','Placeholder: parked idea C','Short description of the idea goes here.',{ticket:'CARD-110',dep:'Platform Dependency',team:'Web dev',size:'M',status:'Parking'}),
+    mk('c2','Placeholder: parked idea D','Short description of the idea goes here.',{ticket:'CARD-111',team:'Design'}),
+    mk('c5','Placeholder: parked idea E','Short description of the idea goes here.',{ticket:'CARD-112',team:'Content',size:'XL'}),
+  ];
+  return {
+    version:1, categories:cats, cards, parking,
+    quarters:[
+      {id:'q1', name:'Q2', range:'Jul–Sep 26', color:'#4da3ff', cards:q2},
+      {id:'q2', name:'Q3', range:'Oct–Dec 26', color:'#b45cff', cards:q3},
+      {id:'q3', name:'Q4', range:'Jan–Mar 27', color:'#3ee07a', cards:q4},
+      {id:'q4', name:'Q1', range:'Apr–Jun 27', color:'#ffb020', cards:q1},
+    ],
+  };
+}
+
+/* ---------------- state ---------------- */
+let state = load() || sample();
+const ui = {cats:new Set(), q:'', hide:false};
+
+function valid(s) {
+  return s && typeof s === 'object' && Array.isArray(s.categories) && Array.isArray(s.quarters)
+    && Array.isArray(s.parking) && s.cards && typeof s.cards === 'object';
+}
+function normalise(s) {
+  // drop dangling ids, add orphan cards to the parking lot
+  const seen = new Set();
+  const keep = arr => (arr || []).filter(id => s.cards[id] && !seen.has(id) && seen.add(id));
+  s.quarters.forEach(q => { q.cards = keep(q.cards); });
+  s.parking = keep(s.parking);
+  Object.keys(s.cards).forEach(id => { if (!seen.has(id)) s.parking.push(id); });
+  return s;
+}
+function load() {
+  try { const s = JSON.parse(localStorage.getItem(STORE)); return valid(s) ? normalise(s) : null; }
+  catch { return null; }
+}
+function save() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch {} }
+const catOf = id => state.categories.find(c => c.id === id) || UNGROUPED;
+function listArr(key) {
+  if (key === 'parking') return state.parking;
+  const q = state.quarters.find(q => 'q:' + q.id === key);
+  return q ? q.cards : null;
+}
+function locate(id) {
+  if (state.parking.includes(id)) return 'parking';
+  const q = state.quarters.find(q => q.cards.includes(id));
+  return q ? 'q:' + q.id : null;
+}
+function removeEverywhere(id) {
+  state.parking = state.parking.filter(x => x !== id);
+  state.quarters.forEach(q => { q.cards = q.cards.filter(x => x !== id); });
+}
+function moveCard(id, toKey, index) {
+  removeEverywhere(id);
+  const arr = listArr(toKey) || state.parking;
+  arr.splice(Math.max(0, Math.min(index ?? arr.length, arr.length)), 0, id);
+}
+
+/* ---------------- render ---------------- */
+function matches(c) {
+  if (ui.cats.size && !ui.cats.has(c.cat || '')) return false;
+  if (!ui.q) return true;
+  const cat = catOf(c.cat).name;
+  return [c.title, c.note, c.ticket, c.team, c.dep, c.status, c.size, cat].join(' ').toLowerCase().includes(ui.q);
+}
+const filtering = () => ui.cats.size > 0 || ui.q !== '';
+
+function cardHTML(id, rank) {
+  const c = state.cards[id], cat = catOf(c.cat);
+  const dim = filtering() && !matches(c);
+  const hit = filtering() && !dim;
+  const pill = (v, ph, cls = '') => v ? `<span class="pill ${cls}">${esc(v)}</span>` : `<span class="pill empty">${ph}</span>`;
+  const status = c.status
+    ? `<span class="pill" style="--s:${STATUS[c.status] || '#999'}"><span class="sd"></span>${esc(c.status)}</span>`
+    : `<span class="pill empty">○ Status</span>`;
+  return `<div class="slot" data-id="${id}"><div class="rank">#${rank}</div>
+    <article class="card${dim ? ' dim' : ''}${hit ? ' hit' : ''}" data-id="${id}" style="--c:${esc(cat.color)}">
+      <span class="cat" title="${esc(cat.name)}">${esc(cat.name)}</span>
+      <h3 class="title">${esc(c.title || 'Untitled idea')}</h3>
+      ${c.note ? `<p class="note">${esc(c.note)}</p>` : `<p class="note ph">note</p>`}
+      <div class="pills">
+        ${pill(c.ticket, '+ ticket', 'mono')}${pill(c.dep, 'Dependency')}
+        ${pill(c.team, 'Team')}${pill(c.size, 'Size')}${status}
+      </div>
+    </article></div>`;
+}
+
+/* month timeline: "Jul–Sep 26" → Jul 26 | Aug 26 | Sep 26, spread across the quarter's wrap */
+const MONTHS = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+function parseRange(range) {
+  const m = String(range || '').toLowerCase().match(/([a-z]{3})[a-z]*\.?\s*(\d{2,4})?\s*[–—-]\s*([a-z]{3})[a-z]*\.?\s*(\d{2,4})?/);
+  if (!m) return null;
+  const a = MONTHS.indexOf(m[1]), b = MONTHS.indexOf(m[3]);
+  if (a < 0 || b < 0) return null;
+  const yr = y => y ? (y.length === 2 ? 2000 + +y : +y) : null;
+  let endY = yr(m[4]) ?? yr(m[2]) ?? new Date().getFullYear();
+  let startY = yr(m[2]) ?? (a > b ? endY - 1 : endY);
+  const out = [];
+  for (let y = startY, mo = a, guard = 0; guard < 24; guard++) {
+    out.push({y, mo});
+    if (y === endY && mo === b) break;
+    if (++mo > 11) { mo = 0; y++; }
+  }
+  return out;
+}
+function monthsHTML(range) {
+  const ms = parseRange(range);
+  const now = new Date();
+  if (!ms) return `<div class="months"><div class="month"><span>${esc(range || 'No dates')}</span></div></div>`;
+  return `<div class="months">${ms.map(({y, mo}) => {
+    const cur = y === now.getFullYear() && mo === now.getMonth();
+    const name = MONTHS[mo][0].toUpperCase() + MONTHS[mo].slice(1);
+    return `<div class="month${cur ? ' now' : ''}" title="${cur ? 'This month' : ''}"><span>${name} ${String(y).slice(-2)}</span></div>`;
+  }).join('')}</div>`;
+}
+
+function render() {
+  const scroll = {};
+  document.querySelectorAll('.scroller').forEach(s => { scroll[s.dataset.lane] = s.scrollLeft; });
+  renderChips();
+  const qs = state.quarters;
+  let rank = 0;
+  const wraps = qs.map((q, i) => {
+    const n = q.cards.length;
+    const cards = q.cards.map(id => cardHTML(id, ++rank)).join('');
+    return `<div class="qcol" style="--q:${esc(q.color)}">${monthsHTML(q.range)}<div class="wrap" style="--q:${esc(q.color)}">
+      <div class="wrap-tab">
+        <button class="edge" data-edge="pull-prev" data-q="${q.id}" ${i === 0 || !n ? 'disabled' : ''} title="Move this quarter's first idea into ${esc(qs[i-1]?.name || 'the previous quarter')}">‹</button>
+        <button class="qname" data-editq="${q.id}" title="Edit quarters">${esc(q.name)} <span>${esc(q.range)} · ${n ? n + (n === 1 ? ' idea' : ' ideas') : 'empty'}</span></button>
+        <button class="edge" data-edge="push-next" data-q="${q.id}" ${i === qs.length - 1 || !n ? 'disabled' : ''} title="Move this quarter's last idea into ${esc(qs[i+1]?.name || 'the next quarter')}">›</button>
+      </div>
+      <div class="list" data-list="q:${q.id}">${cards || '<span class="empty-hint">empty · drop ideas here</span>'}</div>
+    </div></div>`;
+  }).join('');
+  const park = state.parking.map((id, i) => cardHTML(id, i + 1)).join('');
+  $('#board').innerHTML = `
+    <section class="lane roadmap">
+      <div class="lane-head"><h2>Roadmap</h2><span class="sub">by quarter, then most important first</span>
+        <button class="btn small" data-add="roadmap">+ Idea</button><button class="btn small" data-addq>+ Quarter</button></div>
+      <div class="scroller" data-lane="roadmap"><div class="track">${wraps || '<span class="empty-hint">No quarters yet. Add one with “+ Quarter”.</span>'}</div></div>
+    </section>
+    <section class="lane parking">
+      <div class="lane-head"><h2>Parking lot</h2><span class="sub">out of the order, still on the board</span>
+        <button class="btn small" data-add="parking">+ Idea</button></div>
+      <div class="scroller" data-lane="parking"><div class="track"><div class="list" data-list="parking">${park || '<span class="empty-hint">empty · drop ideas here</span>'}</div></div></div>
+    </section>`;
+  document.querySelectorAll('.scroller').forEach(s => { s.scrollLeft = scroll[s.dataset.lane] || 0; });
+  const roadN = qs.reduce((a, q) => a + q.cards.length, 0);
+  const shown = filtering() ? ` · <b>${Object.values(state.cards).filter(matches).length}</b> match the filter` : '';
+  $('#stats').innerHTML = `Roadmap <b>${roadN}</b> · Parking lot <b>${state.parking.length}</b>${shown} · drag along a row to reorder, or between rows to move an idea · the mouse wheel scrolls a row sideways`;
+  document.body.classList.toggle('hide-dim', ui.hide);
+  save();
+}
+
+function renderChips() {
+  const counts = {};
+  Object.values(state.cards).forEach(c => { const k = state.categories.some(x => x.id === c.cat) ? c.cat : ''; counts[k] = (counts[k] || 0) + 1; });
+  const list = [...state.categories];
+  if (counts['']) list.push(UNGROUPED);
+  $('#chips').innerHTML = `<span class="label">Filter by colour</span>` +
+    list.map(c => `<button class="chip${ui.cats.has(c.id) ? ' on' : ''}" data-chip="${c.id}" style="--c:${esc(c.color)}">
+      <span class="dot"></span>${esc(c.name)} <span class="n">${counts[c.id] || 0}</span></button>`).join('') +
+    `<label class="toggle"><input type="checkbox" id="hideDim" ${ui.hide ? 'checked' : ''}> hide non-matching</label>` +
+    (filtering() ? `<button class="link" id="clearF">clear filters</button>` : '');
+}
+
+/* ---------------- events: toolbar & chips ---------------- */
+$('#search').addEventListener('input', e => { ui.q = e.target.value.trim().toLowerCase(); render(); });
+$('#chips').addEventListener('click', e => {
+  const chip = e.target.closest('[data-chip]');
+  if (chip) { const id = chip.dataset.chip; ui.cats.has(id) ? ui.cats.delete(id) : ui.cats.add(id); render(); }
+  if (e.target.id === 'clearF') { ui.cats.clear(); ui.q = ''; $('#search').value = ''; render(); }
+});
+$('#chips').addEventListener('change', e => { if (e.target.id === 'hideDim') { ui.hide = e.target.checked; render(); } });
+$('#btnAdd').onclick = () => editCard(null, state.quarters[0] ? 'q:' + state.quarters[0].id : 'parking');
+$('#btnCats').onclick = editCategories;
+function setTheme(t) {
+  document.documentElement.dataset.theme = t;
+  $('#btnTheme').textContent = t === 'light' ? '☾ Dark' : '☀ Light';
+  try { localStorage.setItem(STORE + '.theme', t); } catch {}
+}
+$('#btnTheme').onclick = () => setTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light');
+(() => { let t = 'dark'; try { t = localStorage.getItem(STORE + '.theme') || 'dark'; } catch {} setTheme(t); })();
+$('#btnQuarters').onclick = editQuarters;
+$('#btnExport').onclick = () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], {type:'application/json'});
+  const a = Object.assign(document.createElement('a'), {href:URL.createObjectURL(blob), download:`roadmap-${new Date().toISOString().slice(0,10)}.json`});
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+$('#btnImport').onclick = () => $('#importFile').click();
+$('#importFile').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = '';
+  if (!f) return;
+  try {
+    const s = JSON.parse(await f.text());
+    if (!valid(s)) throw new Error('not a roadmap export');
+    if (!confirm('Replace the current board with the imported file?')) return;
+    state = normalise(s); ui.cats.clear(); render();
+  } catch (err) { alert('Could not import: ' + err.message); }
+};
+$('#btnReset').onclick = () => { if (confirm('Replace the whole board with the sample data? Export first if you want to keep it.')) { state = sample(); ui.cats.clear(); render(); } };
+
+$('#board').addEventListener('click', e => {
+  const t = e.target;
+  const add = t.closest('[data-add]');
+  if (add) return editCard(null, add.dataset.add === 'parking' ? 'parking' : (state.quarters[0] ? 'q:' + state.quarters[0].id : 'parking'));
+  if (t.closest('[data-addq]')) return addQuarter();
+  if (t.closest('[data-editq]')) return editQuarters();
+  const edge = t.closest('[data-edge]');
+  if (edge) {
+    const i = state.quarters.findIndex(q => q.id === edge.dataset.q), q = state.quarters[i];
+    if (edge.dataset.edge === 'pull-prev' && i > 0 && q.cards.length) state.quarters[i-1].cards.push(q.cards.shift());
+    if (edge.dataset.edge === 'push-next' && i < state.quarters.length - 1 && q.cards.length) state.quarters[i+1].cards.unshift(q.cards.pop());
+    render();
+  }
+});
+
+/* wheel scrolls a lane sideways */
+document.addEventListener('wheel', e => {
+  const s = e.target.closest?.('.scroller');
+  if (!s || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+  const max = s.scrollWidth - s.clientWidth;
+  if (max <= 0) return;
+  if ((e.deltaY < 0 && s.scrollLeft <= 0) || (e.deltaY > 0 && s.scrollLeft >= max - 1)) return; // let the page scroll
+  s.scrollLeft += e.deltaY; e.preventDefault();
+}, {passive:false});
+
+/* ---------------- drag & drop (pointer based) ---------------- */
+let drag = null;
+document.addEventListener('pointerdown', e => {
+  if (e.button !== 0) return;
+  const slot = e.target.closest('.slot');
+  if (!slot) return;
+  drag = {id:slot.dataset.id, slot, x0:e.clientX, y0:e.clientY, started:false, pid:e.pointerId};
+});
+document.addEventListener('pointermove', e => {
+  if (!drag) return;
+  if (!drag.started) {
+    if (Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < 5) return;
+    startDrag(e);
+  }
+  e.preventDefault();
+  drag.lastX = e.clientX; drag.lastY = e.clientY;
+  positionGhost(e.clientX, e.clientY);
+  placeAt(e.clientX, e.clientY);
+});
+document.addEventListener('pointerup', e => {
+  if (!drag) return;
+  const d = drag; drag = null;
+  if (!d.started) { editCard(d.id); return; }
+  endDrag(d, true);
+});
+document.addEventListener('pointercancel', () => { if (drag?.started) endDrag(drag, false); drag = null; });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && drag?.started) { endDrag(drag, false); drag = null; } });
+
+function startDrag(e) {
+  const card = drag.slot.querySelector('.card'), r = card.getBoundingClientRect();
+  drag.started = true;
+  drag.dx = drag.x0 - r.left; drag.dy = drag.y0 - r.top;
+  drag.ghost = card.cloneNode(true);
+  drag.ghost.classList.add('ghost'); drag.ghost.classList.remove('dim');
+  drag.ghost.style.width = r.width + 'px';
+  document.body.appendChild(drag.ghost);
+  drag.ph = document.createElement('div');
+  drag.ph.className = 'placeholder';
+  drag.ph.style.height = r.height + 'px';
+  drag.slot.after(drag.ph);
+  drag.slot.classList.add('dragging');
+  document.body.classList.add('is-dragging');
+  drag.timer = setInterval(autoScroll, 16);
+}
+function positionGhost(x, y) { drag.ghost.style.left = (x - drag.dx) + 'px'; drag.ghost.style.top = (y - drag.dy) + 'px'; }
+function placeAt(x, y) {
+  let el = document.elementFromPoint(x, y);
+  let list = el?.closest('.list');
+  if (!list) {
+    // inside a wrap's padding, or a lane's empty space: snap to the nearest list in that lane
+    const wrap = el?.closest('.wrap'); if (wrap) list = wrap.querySelector('.list');
+    else {
+      const sc = el?.closest('.scroller');
+      if (sc) list = nearestList(sc, x);
+    }
+  }
+  if (!list) return;
+  const hint = list.querySelector('.empty-hint');
+  if (hint) hint.style.display = 'none';
+  const slots = [...list.querySelectorAll(':scope > .slot:not(.dragging)')];
+  const before = slots.find(s => { const r = s.getBoundingClientRect(); return x < r.left + r.width / 2; });
+  if (before) { if (before.previousElementSibling !== drag.ph) list.insertBefore(drag.ph, before); }
+  else if (list.lastElementChild !== drag.ph) list.appendChild(drag.ph);
+}
+function nearestList(sc, x) {
+  let best = null, bd = Infinity;
+  sc.querySelectorAll('.list').forEach(l => {
+    const r = l.getBoundingClientRect();
+    const d = x < r.left ? r.left - x : x > r.right ? x - r.right : 0;
+    if (d < bd) { bd = d; best = l; }
+  });
+  return best;
+}
+function autoScroll() {
+  if (!drag?.started || drag.lastX == null) return;
+  const el = document.elementFromPoint(drag.lastX, drag.lastY);
+  const sc = el?.closest('.scroller'); if (!sc) return;
+  const r = sc.getBoundingClientRect(), edge = 70;
+  let v = 0;
+  if (drag.lastX < r.left + edge) v = -Math.ceil((r.left + edge - drag.lastX) / 6);
+  else if (drag.lastX > r.right - edge) v = Math.ceil((drag.lastX - (r.right - edge)) / 6);
+  if (v) { sc.scrollLeft += v; placeAt(drag.lastX, drag.lastY); }
+}
+function endDrag(d, commit) {
+  clearInterval(d.timer);
+  d.ghost.remove();
+  document.body.classList.remove('is-dragging');
+  if (commit && d.ph.parentElement) {
+    const list = d.ph.parentElement;
+    const idx = [...list.children].filter(c => c.classList.contains('slot') && !c.classList.contains('dragging') || c === d.ph).indexOf(d.ph);
+    moveCard(d.id, list.dataset.list, idx);
+  }
+  render();
+}
+
+/* ---------------- dialogs ---------------- */
+const dlg = $('#dlg'), form = $('#dlgForm');
+function openDialog(html, onSubmit) {
+  form.innerHTML = html;
+  form.onsubmit = e => {
+    const v = e.submitter?.value;
+    if (v === 'cancel') return;
+    onSubmit(v, e);
+    render();
+  };
+  dlg.showModal();
+  form.querySelector('[autofocus]')?.focus();
+}
+const opt = (v, cur, label = v) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(label)}</option>`;
+
+function editCard(id, defaultLoc = 'parking') {
+  const isNew = !id;
+  const c = isNew ? {title:'', note:'', cat:state.categories[0]?.id || '', ticket:'', dep:'', team:'', size:'', status:''} : state.cards[id];
+  const loc = isNew ? defaultLoc : locate(id);
+  const locs = state.quarters.map(q => opt('q:' + q.id, loc, `Roadmap · ${q.name} ${q.range}`)).join('') + opt('parking', loc, 'Parking lot');
+  openDialog(`
+    <div class="dlg-head">${isNew ? 'New idea' : 'Edit idea'}</div>
+    <div class="dlg-body">
+      <div class="field"><label>Title</label><input name="title" value="${esc(c.title)}" required autofocus></div>
+      <div class="field"><label>Note</label><textarea name="note">${esc(c.note)}</textarea></div>
+      <div class="grid2">
+        <div class="field"><label>Category</label><select name="cat">${state.categories.map(k => opt(k.id, c.cat, k.name)).join('')}${opt('', c.cat, 'Ungrouped')}</select></div>
+        <div class="field"><label>Where</label><select name="loc">${locs}</select></div>
+        <div class="field"><label>Ticket</label><input name="ticket" value="${esc(c.ticket)}" placeholder="CARD-101"></div>
+        <div class="field"><label>Dependency</label><select name="dep">${opt('', c.dep, '—')}${DEPS.map(d => opt(d, c.dep)).join('')}${c.dep && !DEPS.includes(c.dep) ? opt(c.dep, c.dep) : ''}</select></div>
+        <div class="field"><label>Team</label><input name="team" value="${esc(c.team)}" list="teams" placeholder="Design"><datalist id="teams">${TEAMS.map(t => `<option value="${esc(t)}">`).join('')}</datalist></div>
+        <div class="field"><label>Size</label><select name="size">${opt('', c.size, '—')}${SIZES.map(s => opt(s, c.size)).join('')}</select></div>
+        <div class="field"><label>Status</label><select name="status">${opt('', c.status, '—')}${Object.keys(STATUS).map(s => opt(s, c.status)).join('')}</select></div>
+      </div>
+    </div>
+    <div class="dlg-foot">
+      ${isNew ? '' : '<button class="btn danger" value="delete" formnovalidate>Delete</button>'}
+      <span class="spacer"></span>
+      <button class="btn" value="cancel" formnovalidate>Cancel</button>
+      <button class="btn primary" value="save">${isNew ? 'Add idea' : 'Save'}</button>
+    </div>`, v => {
+    if (v === 'delete') {
+      if (!confirm('Delete this idea?')) return;
+      removeEverywhere(id); delete state.cards[id]; return;
+    }
+    const f = new FormData(form), data = {};
+    ['title','note','cat','ticket','dep','team','size','status'].forEach(k => { data[k] = String(f.get(k) ?? '').trim(); });
+    const newLoc = f.get('loc');
+    if (isNew) {
+      const nid = uid('k');
+      state.cards[nid] = {id:nid, ...data};
+      moveCard(nid, newLoc);
+    } else {
+      Object.assign(state.cards[id], data);
+      if (newLoc !== loc) moveCard(id, newLoc);
+    }
+  });
+}
+
+function editCategories() {
+  const count = id => Object.values(state.cards).filter(c => c.cat === id).length;
+  const row = c => `<div class="mrow" data-id="${c.id}">
+      <input type="color" name="color" value="${esc(c.color)}"><input type="text" name="name" value="${esc(c.name)}" required>
+      <span class="cnt">${count(c.id)} ideas</span>
+      <button class="btn small danger" type="button" data-del>✕</button></div>`;
+  openDialog(`
+    <div class="dlg-head">Categories</div>
+    <div class="dlg-body"><div class="hint">The colour drives each card's left edge and category pill. Deleting a category moves its ideas to “Ungrouped”.</div>
+      <div id="rows" style="display:grid;gap:8px">${state.categories.map(row).join('')}</div>
+      <div><button class="btn small" type="button" id="addRow">+ Add category</button></div></div>
+    <div class="dlg-foot"><span class="spacer"></span><button class="btn" value="cancel" formnovalidate>Cancel</button><button class="btn primary" value="save">Save</button></div>`,
+  () => {
+    const rows = [...form.querySelectorAll('.mrow')];
+    const keep = new Set(rows.map(r => r.dataset.id));
+    Object.values(state.cards).forEach(c => { if (c.cat && !keep.has(c.cat)) c.cat = ''; });
+    state.categories = rows.map(r => ({id:r.dataset.id, name:r.querySelector('[name=name]').value.trim() || 'Untitled', color:r.querySelector('[name=color]').value}));
+    [...ui.cats].forEach(id => { if (id && !keep.has(id)) ui.cats.delete(id); });
+  });
+  const palette = ['#7cc4ff','#3ee07a','#ff4fa3','#ffe14d','#d65cff','#ff9f43','#2de2e6','#a3ff4f','#ff5d6c'];
+  form.querySelector('#addRow').onclick = () => {
+    const c = {id:uid('c'), name:'New category', color:palette[form.querySelectorAll('.mrow').length % palette.length]};
+    form.querySelector('#rows').insertAdjacentHTML('beforeend', row(c));
+  };
+  form.querySelector('#rows').onclick = e => { if (e.target.closest('[data-del]')) e.target.closest('.mrow').remove(); };
+}
+
+function addQuarter() {
+  const last = state.quarters[state.quarters.length - 1];
+  const colors = ['#4da3ff','#b45cff','#3ee07a','#ffb020','#ff4fa3','#2de2e6'];
+  state.quarters.push({id:uid('q'), name:'Q?', range:'', color:colors[state.quarters.length % colors.length], cards:[]});
+  render(); editQuarters();
+}
+
+function editQuarters() {
+  const row = q => `<div class="mrow q" data-id="${q.id}">
+      <input type="color" name="color" value="${esc(q.color)}">
+      <input type="text" name="name" value="${esc(q.name)}" placeholder="Q3" required>
+      <input type="text" name="range" value="${esc(q.range)}" placeholder="Oct–Dec 26">
+      <span class="cnt">${(q.cards || []).length} ideas</span>
+      <button class="btn small" type="button" data-up title="Move earlier">↑</button>
+      <button class="btn small" type="button" data-down title="Move later">↓</button>
+      <button class="btn small danger" type="button" data-del title="Delete (its ideas go to the parking lot)">✕</button></div>`;
+  openDialog(`
+    <div class="dlg-head">Quarters</div>
+    <div class="dlg-body"><div class="hint">Quarters are the coloured wraps in the Roadmap lane, left to right in this order. Move a boundary by dragging an idea across it, or with the ‹ › arrows on a wrap's label. Deleting a quarter sends its ideas to the parking lot.</div>
+      <div id="rows" style="display:grid;gap:8px">${state.quarters.map(row).join('')}</div>
+      <div><button class="btn small" type="button" id="addRow">+ Add quarter</button></div></div>
+    <div class="dlg-foot"><span class="spacer"></span><button class="btn" value="cancel" formnovalidate>Cancel</button><button class="btn primary" value="save">Save</button></div>`,
+  () => {
+    const rows = [...form.querySelectorAll('.mrow')];
+    const old = Object.fromEntries(state.quarters.map(q => [q.id, q]));
+    const next = rows.map(r => ({
+      id:r.dataset.id, name:r.querySelector('[name=name]').value.trim() || 'Q?',
+      range:r.querySelector('[name=range]').value.trim(), color:r.querySelector('[name=color]').value,
+      cards:old[r.dataset.id]?.cards || [],
+    }));
+    const keep = new Set(next.map(q => q.id));
+    state.quarters.forEach(q => { if (!keep.has(q.id)) state.parking.push(...q.cards); });
+    state.quarters = next;
+  });
+  const colors = ['#4da3ff','#b45cff','#3ee07a','#ffb020','#ff4fa3','#2de2e6'];
+  form.querySelector('#addRow').onclick = () => {
+    form.querySelector('#rows').insertAdjacentHTML('beforeend', row({id:uid('q'), name:'Q?', range:'', color:colors[form.querySelectorAll('.mrow').length % colors.length], cards:[]}));
+  };
+  form.querySelector('#rows').onclick = e => {
+    const r = e.target.closest('.mrow'); if (!r) return;
+    if (e.target.closest('[data-del]')) r.remove();
+    if (e.target.closest('[data-up]') && r.previousElementSibling) r.previousElementSibling.before(r);
+    if (e.target.closest('[data-down]') && r.nextElementSibling) r.nextElementSibling.after(r);
+  };
+}
+
+render();
+window.__roadmap = {get state() { return state; }};
+})();
+</script>
+</body>
+</html>

@@ -53,6 +53,7 @@
 <ul><li><strong>One screen.</strong> The whole plan, readable in thirty seconds.</li><li><strong>A ranking, not a schedule.</strong> There is exactly one #1. Then a #2. No ties, no “everything is high priority.”</li><li><strong>Quarters drawn around the order</strong>, not dates stamped on every card.</li><li><strong>Room for ideas without a ticket.</strong></li><li><strong>A parking lot.</strong> An honest place for “not now”, still visible, out of the order.</li><li><strong>Colour by theme</strong>, so you see the balance of the plan at a glance.</li><li><strong>Moving something is a drag</strong>, not a form.</li></ul>
 <h2>The solution: an idea ranking board</h2>
 <p>So I built one. It’s a single web page with two rows: <strong>Roadmap</strong> and <strong>Parking lot</strong>.</p>
+<p><strong><a href="/demo/idea-ranking/">Try the live demo →</a></strong> It runs in your browser with sample ideas. Drag things around, add your own, break it. Nothing leaves your device.</p>
 <figure><img src="/assets/img/blog-idea-ranking-board-light.webp" alt="The idea ranking board in light mode, with the same cards, quarters and month timeline" loading="lazy"><figcaption>The idea ranking board in light mode, with the same cards, quarters and month timeline</figcaption></figure>
 <p>Here’s how it works:</p>
 <ul><li><strong>Every card is an idea</strong>, with a title, a short note, a category, and optional details: a Jira ticket key, a dependency, a team, a size (S to XL) and a status with a coloured dot.</li><li><strong>Cards are ranked left to right.</strong> The number above each card is its rank. Drag a card along the row to change its rank, or down to the parking lot to set it aside.</li><li><strong>Quarters wrap around the cards.</strong> Each quarter is a coloured box around a run of consecutive ideas, labelled like “Q3 Oct–Dec 26 · 6 ideas”. Move a boundary by dragging a card across it, or with the little arrows on the label.</li><li><strong>A month timeline runs across the top</strong>, lined up with the quarters, with a dot on the current month.</li><li><strong>Colour means category.</strong> The filter chips at the top show how many ideas sit in each theme. Click one and everything else fades out.</li><li><strong>The parking lot has no quarters</strong>, on purpose. It’s where good ideas wait without pretending to be scheduled.</li></ul>
@@ -65,6 +66,7 @@
 <h2>Jira still does the work</h2>
 <p>This isn’t a Jira replacement. Jira stays the source of truth for <strong>execution</strong>: tickets, sprints, who’s doing what. The board is the source of truth for <strong>order</strong>: what comes next, and why.</p>
 <p>The ticket key on each card is the bridge between the two. Next on my list: reading each card’s status straight from Jira through that key, without ever letting Jira decide the order.</p>
+<p>Want to see it for yourself? <strong><a href="/demo/idea-ranking/">Open the idea ranking demo</a></strong>.</p>
 <blockquote><p>A plan nobody can read in thirty seconds isn’t a plan. It’s a filing system.</p></blockquote></div>
   <p class="tags mono small">Roadmap, Prioritization, Jira, Product Management</p>
 </article>
