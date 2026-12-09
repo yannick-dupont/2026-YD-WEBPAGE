@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Jira Knows Every Ticket. Nobody Knows the Plan. – Yannick Dupont">
 <meta property="og:description" content="Jira is great at tracking tickets, but no tool plugged into it gives a clear overview of the work ahead. So I built a single-page board that shows the order, the quarters and the parking lot on one screen.">
-<meta property="og:image" content="https://yannickdupont.com/assets/img/blog-idea-ranking-board-dark.webp">
+<meta property="og:image" content="https://yannickdupont.com/assets/img/blog-idea-ranking-dark.webp">
 <meta property="og:url" content="https://yannickdupont.com/blog/jira-knows-every-ticket/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="application/rss+xml" title="Yannick Dupont — Blog" href="/feed.xml">
@@ -40,7 +40,7 @@
 <article class="wrap post">
   <p class="mono small">December 9, 2026 · Product Development</p>
   <h1>Jira Knows Every Ticket. Nobody Knows the Plan.</h1>
-  <img class="post-image" src="/assets/img/blog-idea-ranking-board-dark.webp" alt="An idea ranking board in dark mode: ranked idea cards grouped into coloured quarter boxes under a month timeline, with a parking lot row below">
+  <img class="post-image" src="/assets/img/blog-idea-ranking-dark.webp" alt="An idea ranking board in dark mode: ranked idea cards grouped into coloured quarter boxes under a month timeline, with a parking lot row below">
   <div class="prose"><p>Here's a question I get every week: <em>“So what are we doing next quarter?”</em></p>
 <p>It sounds simple. It should take ten seconds to answer. Instead, it usually takes a meeting.</p>
 <h2>The problem</h2>
@@ -54,7 +54,7 @@
 <h2>The solution: an idea ranking board</h2>
 <p>So I built one. It’s a single web page with two rows: <strong>Roadmap</strong> and <strong>Parking lot</strong>.</p>
 <p><strong><a href="/demo/idea-ranking/">Try the live demo →</a></strong> It runs in your browser with sample ideas. Drag things around, add your own, break it. Nothing leaves your device.</p>
-<figure><img src="/assets/img/blog-idea-ranking-board-light.webp" alt="The idea ranking board in light mode, with the same cards, quarters and month timeline" loading="lazy"><figcaption>The idea ranking board in light mode, with the same cards, quarters and month timeline</figcaption></figure>
+<figure><img src="/assets/img/blog-idea-ranking-light.webp" alt="The idea ranking board in light mode, with the same cards, quarters and month timeline" loading="lazy"><figcaption>The idea ranking board in light mode, with the same cards, quarters and month timeline</figcaption></figure>
 <p>Here’s how it works:</p>
 <ul><li><strong>Every card is an idea</strong>, with a title, a short note, a category, and optional details: a Jira ticket key, a dependency, a team, a size (S to XL) and a status with a coloured dot.</li><li><strong>Cards are ranked left to right.</strong> The number above each card is its rank. Drag a card along the row to change its rank, or down to the parking lot to set it aside.</li><li><strong>Quarters wrap around the cards.</strong> Each quarter is a coloured box around a run of consecutive ideas, labelled like “Q3 Oct–Dec 26 · 6 ideas”. Move a boundary by dragging a card across it, or with the little arrows on the label.</li><li><strong>A month timeline runs across the top</strong>, lined up with the quarters, with a dot on the current month.</li><li><strong>Colour means category.</strong> The filter chips at the top show how many ideas sit in each theme. Click one and everything else fades out.</li><li><strong>The parking lot has no quarters</strong>, on purpose. It’s where good ideas wait without pretending to be scheduled.</li></ul>
 <p>It’s a single HTML file. No server, no login, no plugin to approve. The board saves itself in the browser, and you can export it to JSON to share it or keep a copy. It comes in dark and light mode, because some of us present on projectors.</p>

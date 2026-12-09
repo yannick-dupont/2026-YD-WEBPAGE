@@ -3,7 +3,7 @@ title: Jira Knows Every Ticket. Nobody Knows the Plan.
 date: 2026-12-09
 category: Product Development
 tags: Roadmap, Prioritization, Jira, Product Management
-image: /assets/img/blog-idea-ranking-board-dark.webp
+image: /assets/img/blog-idea-ranking-dark.webp
 image_alt: An idea ranking board in dark mode: ranked idea cards grouped into coloured quarter boxes under a month timeline, with a parking lot row below
 excerpt: Jira is great at tracking tickets, but no tool plugged into it gives a clear overview of the work ahead. So I built a single-page board that shows the order, the quarters and the parking lot on one screen.
 ---
@@ -44,7 +44,7 @@ So I built one. It’s a single web page with two rows: **Roadmap** and **Parkin
 
 **[Try the live demo →](/demo/idea-ranking/)** It runs in your browser with sample ideas. Drag things around, add your own, break it. Nothing leaves your device.
 
-![The idea ranking board in light mode, with the same cards, quarters and month timeline](/assets/img/blog-idea-ranking-board-light.webp)
+![The idea ranking board in light mode, with the same cards, quarters and month timeline](/assets/img/blog-idea-ranking-light.webp)
 
 Here’s how it works:
 
